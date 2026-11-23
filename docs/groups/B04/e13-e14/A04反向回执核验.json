@@ -1,0 +1,79 @@
+{
+  "status": "VERIFIED",
+  "archive": "A04-on-B04-267-01.tar.gz",
+  "archive_sha256": "7e57d8769e19959eaa4521a7284c7616ba189332b34ab9fb54b722ef08cda820",
+  "job_id": "job-628fd2a040144a0bb08fff4b87d7653e",
+  "trace_id": "trace-b83c2cf91fc7490abf519615a4d5e657",
+  "base_commit": "dcb12146508651c7085b98a353c22724a94fbbe1",
+  "target_commit": "7ecb72dae9da893b589fb79958ce2cadaaac9ec5",
+  "result_artifacts_verified": 87,
+  "source_file_copies_verified": 34,
+  "target_full_and_incremental_findings": [
+    [
+      "MISSING",
+      "helper.o",
+      "b04-settings.h"
+    ],
+    [
+      "MISSING",
+      "main.o",
+      "config.h"
+    ],
+    [
+      "REDUNDANT",
+      "main.o",
+      "unused.h"
+    ]
+  ],
+  "baseline_full_missing_count": 1,
+  "target_full_missing_count": 2,
+  "target_redundant_count": 1,
+  "added_missing": [
+    [
+      "MISSING",
+      "helper.o",
+      "b04-settings.h"
+    ]
+  ],
+  "incremental_check_sha256": "a1acb90cf0d23f5c7c999eda9c722906ce7cbc6c5325a24c8c45aeca863fa766",
+  "fixed_md_sha256": "5ac19998aa2a1cf4a2a9483179a5367595cf9645a53b4a8345a5d22dc24d76a6",
+  "handoff_byte_identical": true,
+  "a_service": {
+    "repository": "https://github.com/Edison0825/devops-buildchecker",
+    "source_sha": "f62eacae5a5c24889b2006054af050f85ddfaa63",
+    "image_id": "sha256:544fbd9dee84ea76d60c6ce69e5c742cf156692e553bff46728f910a9278623d",
+    "image_tag": "course-e11e12:241880267",
+    "identity_source": "A04 supplied environment.txt; image identity is not independently inspected on A04 host",
+    "source_commit_verified_on_github": true
+  },
+  "a_received_logs_scan": {
+    "text_files": 88,
+    "hits": 0,
+    "errors": 0,
+    "exit_code": 0
+  },
+  "b_closed_loop": {
+    "status": "VERIFIED",
+    "job_id": "job-e0e6e6e0c42047c5959d79aa42242cf5",
+    "trace_id": "trace-7794639b0ba44b3dbfcbfc03f752adb1",
+    "target_commit": "7ecb72dae9da893b589fb79958ce2cadaaac9ec5",
+    "artifact_count": 100,
+    "accepted": true,
+    "remaining_MISSING": 0,
+    "patch_sha256": "ddbd03c89ae6c91a9fcb871b01ca0ef90954e62b1b99ca02b0b8d864c0a2bd62",
+    "source_head": "7a2ae4eb89e1cb92a8312dfe26409bb123fbd5e3",
+    "source_repository_unchanged": true,
+    "a_source_report": {
+      "job_id": "job-628fd2a040144a0bb08fff4b87d7653e",
+      "trace_id": "trace-b83c2cf91fc7490abf519615a4d5e657",
+      "uri": "artifact://job-628fd2a040144a0bb08fff4b87d7653e/incremental-check.json",
+      "sha256": "a1acb90cf0d23f5c7c999eda9c722906ce7cbc6c5325a24c8c45aeca863fa766"
+    },
+    "logs_scan": {
+      "text_files": 189,
+      "hits": 0,
+      "errors": 0,
+      "exit_code": 0
+    }
+  }
+}
