@@ -10,7 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'labs/e8e10'), str(ROOT / 'labs/e11e12/vendor'), '/app']
-from lab import scan, patch, validate
+from lab import patch
+from project import scan, validate, check_project, targets, full as project_full
 
 class Failure(ValueError):
     def __init__(self, code, message):
@@ -49,25 +50,23 @@ def command(argv, cwd, log):
         raise Failure('COMMAND_FAILED', f'{argv[0]} failed; see {log.name}')
     return p.stdout.strip()
 
-def snapshot(repo, revision, dest, logs):
+def snapshot(repo, revision, dest, logs, request=None):
+    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+        raise Failure('INVALID_COMMIT', 'Use a complete lowercase commit SHA')
     sha = command(['git','rev-parse','--verify',revision+'^{commit}'], repo, logs/(dest.name+'-resolve.log'))
     command(['git','clone','--no-hardlinks','--no-checkout',str(repo),str(dest)], repo, logs/(dest.name+'-clone.log'))
     command(['git','checkout','--detach',sha], dest, logs/(dest.name+'-checkout.log'))
-    # E8-E10 profile; fail early instead of silently ignoring other targets.
-    names = {p.name for p in dest.glob('*.c')}
-    if names != {'main.c','helper.c'} or not (dest/'config.h').is_file():
-        raise Failure('UNSUPPORTED_PROJECT', 'Expected main.c/helper.c/config.h and explicit Make rules')
+    check_project(dest, request or {})
     return sha
 
-def full(project, folder):
-    from buildchecker.fullcheck import full_check
-    report = full_check(project, folder)
+def full(project, folder, request=None):
+    report = project_full(project, folder, request or {})
     if report.get('status') != 'SUCCEEDED':
         raise Failure('FULL_CHECK_FAILED', str(report.get('error', report.get('error_code'))))
     return report
 
-def normalized(findings):
-    return sorted((f['type'],f['target'],f['dependency']) for f in findings if f['target'] in ('main.o','helper.o'))
+def normalized(findings, selected=('main.o','helper.o')):
+    return sorted((f['type'],f['target'],f['dependency']) for f in findings if f['target'] in selected)
 
 def execute(request, out, job_id=None):
     job_id = job_id or 'job-'+uuid.uuid4().hex
@@ -92,9 +91,16 @@ def execute(request, out, job_id=None):
         if not repo.is_dir():
             raise Failure('INVALID_REQUEST','Repository missing')
         base=out/'base-project'; target=out/'target-project'
-        base_sha=snapshot(repo,request['base'],base,out/'logs')
-        target_sha=snapshot(repo,request['target'],target,out/'logs')
+        base_sha=snapshot(repo,request['base'],base,out/'logs',request)
+        target_sha=snapshot(repo,request['target'],target,out/'logs',request)
         result.update(base_commit=base_sha,target_commit=target_sha)
+        if mode == 'e11-b':
+            fixed=Path(request['fixed_report'])
+            expected_hash=request.get('fixed_report_sha256')
+            envelope=load_artifact(fixed,expected_hash) if expected_hash is not None else json.loads(fixed.read_text(encoding='utf-8'))
+            check_envelope(envelope,target_sha,'fixed-md')
+            if envelope.get('data',{}).get('commit') != target_sha:
+                raise Failure('STALE_REPORT','Fixed report data commit mismatch')
         if mode in ('e11-b','e12'):
             from draft.autobuild import auto_build
             candidate=Path(request['candidate']).resolve()
@@ -103,30 +109,24 @@ def execute(request, out, job_id=None):
                 raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
             stage('draft',target_sha,draft,[out/'draft-build/result.json'])
         if mode in ('e11-a','e12'):
-            base_full=full(base,out/'baseline-full')
-            old=scan(base)
+            base_full=full(base,out/'baseline-full',request)
+            old=scan(base,request=request)
             edges=json.loads((out/'baseline-full/actual-graph.json').read_text())
-            projected={t:sorted({e['dependency'] for e in edges if e['target']==t}) for t in ('main.o','helper.o')}
+            projected={t:sorted({e['dependency'] for e in edges if e['target']==t}) for t in targets(request)}
             if projected != old['actual']:
                 raise Failure('GRAPH_MISMATCH','BuildChecker baseline differs from GCC observations')
             old['actual']=projected
             save(out/'baseline-cache.json',old)
             baseline=stage('full-check',base_sha,base_full,[out/'baseline-full/actual-graph.json',out/'baseline-full/findings.json',out/'baseline-cache.json'])
             check_envelope(baseline,base_sha,'full-check')
-            current=scan(target,old)
+            current=scan(target,old,request=request)
             save(out/'incremental-report.json',current)
-            reference=full(target,out/'target-full')
-            if normalized(reference['findings']) != normalized(current['findings']):
+            reference=full(target,out/'target-full',request)
+            if normalized(reference['findings'],targets(request)) != normalized(current['findings'],targets(request)):
                 raise Failure('FINDINGS_MISMATCH','Incremental/full object-target findings differ')
             md_envelope=stage('incremental-check',target_sha,current,[out/'incremental-report.json',out/'target-full/findings.json'])
         else:
-            # E11-B still consumes a fixed MD input, separately from A's live output.
-            fixed=Path(request['fixed_report'])
-            envelope=json.loads(fixed.read_text(encoding='utf-8'))
-            check_envelope(envelope,target_sha,'fixed-md')
             current=envelope['data']
-            if current.get('commit') != target_sha:
-                raise Failure('STALE_REPORT','Fixed report data commit mismatch')
             save(out/'fixed-md-input.json',envelope)
             md_envelope=stage('fixed-md',target_sha,current,[out/'fixed-md-input.json'])
         if mode in ('e11-b','e12'):
@@ -141,10 +141,10 @@ def execute(request, out, job_id=None):
             patchfile=out/'candidate.patch';patchfile.write_text(diff,encoding='utf-8')
             save(out/'repair-plan.json',edits)
             stage('repair',target_sha,{'edits':edits,'input_report':artifact(out/(md_envelope['kind']+'.json'),out,job_id)},[patchfile,out/'repair-plan.json'])
-            verdict=validate(target,patchfile,out/'validation')
+            verdict=validate(target,patchfile,out/'validation',request=request)
             if not verdict['accepted']:
                 raise Failure('REPAIR_REJECTED',str(verdict))
-            final=full(target,out/'final-full')
+            final=full(target,out/'final-full',request)
             if any(f['type']=='MISSING' for f in final['findings']):
                 (target/'Makefile').write_bytes(before)
                 raise Failure('RECHECK_FAILED','MD remains; working-copy declaration restored')
