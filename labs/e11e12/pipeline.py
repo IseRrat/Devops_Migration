@@ -98,6 +98,8 @@ def execute(request, out, job_id=None):
             fixed=Path(request['fixed_report'])
             expected_hash=request.get('fixed_report_sha256')
             envelope=load_artifact(fixed,expected_hash) if expected_hash is not None else json.loads(fixed.read_text(encoding='utf-8'))
+            if envelope.get('source_report') and expected_hash is None:
+                raise Failure('MISSING_ARTIFACT_HASH', 'Live A handoff requires fixed_report_sha256')
             check_envelope(envelope,target_sha,'fixed-md')
             if envelope.get('data',{}).get('commit') != target_sha:
                 raise Failure('STALE_REPORT','Fixed report data commit mismatch')

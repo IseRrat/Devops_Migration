@@ -113,6 +113,18 @@ class StudentRestart241880446(unittest.TestCase):
 
 
 class HandoffPreflightB04(unittest.TestCase):
+    def test_live_report_requires_transport_hash(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            report = root / 'report.json'
+            report.write_text(json.dumps({'source_report': {'job_id': 'job-a'}}))
+            request = {'mode': 'e11-b', 'repo': str(root), 'base': 'a' * 40,
+                       'target': 'b' * 40, 'fixed_report': str(report)}
+            with patch.object(pipeline, 'snapshot', side_effect=['a' * 40, 'b' * 40]):
+                result = pipeline.execute(request, root / 'run')
+            self.assertEqual(result['error']['code'], 'MISSING_ARTIFACT_HASH')
+
     def test_tampered_fixed_report_is_rejected_before_docker(self):
         import hashlib
         import json

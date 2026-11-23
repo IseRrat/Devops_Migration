@@ -64,7 +64,15 @@ def matrix(request, out):
     timed = execute(dict(request, build_timeout=0.01), out / 'c4-timeout')
     draft = json.loads((out / 'c4-timeout/draft-build/result.json').read_text())
     assert timed['status'] == 'FAILED' and draft['status'] == 'TIMED_OUT'
-    clients = subprocess.check_output(['ps', '-eo', 'pid,args'], text=True)
+    processes = []
+    for entry in Path('/proc').iterdir():
+        if entry.name.isdigit():
+            try:
+                command = (entry / 'cmdline').read_bytes().replace(b'\0', b' ').decode(errors='replace')
+                processes.append(entry.name + ' ' + command)
+            except (OSError, ProcessLookupError):
+                continue
+    clients = '\n'.join(processes)
     assert not any('docker build' in line and 'c4-timeout' in line for line in clients.splitlines())
     (out / 'c4-processes.txt').write_text(clients)
     (out / 'c4-containers.txt').write_text(subprocess.check_output(['docker', 'ps', '--no-trunc'], text=True))
