@@ -4,8 +4,9 @@ import json
 import os
 import sys
 import time
+import threading
 import traceback
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path[:0] = ['/course/labs/e8e10', '/course/labs/e11e12', '/course/labs/e11e12/vendor', '/app']
@@ -16,6 +17,7 @@ from buildchecker.fullcheck import full_check
 
 ROOT = Path('/course').resolve()
 ROLE = os.environ['E14_ROLE']
+WORKER_LOCK = threading.Lock()
 
 
 def local(value, area='work'):
@@ -131,7 +133,8 @@ class Handler(BaseHTTPRequestHandler):
             if length < 1 or length > 100000:
                 raise ValueError('Invalid request size')
             data = json.loads(self.rfile.read(length))
-            result = run(data)
+            with WORKER_LOCK:
+                result = run(data)
             print(json.dumps({'role': ROLE, 'job_id': data.get('job_id'),
                               'trace_id': data.get('trace_id'), 'status': 'SUCCEEDED',
                               'elapsed_ms': round((time.monotonic()-start)*1000)}), flush=True)
@@ -148,4 +151,4 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     if ROLE not in {'draft', 'buildchecker', 'echecker', 'mdfixer'}:
         raise SystemExit('Invalid E14_ROLE')
-    HTTPServer(('0.0.0.0', 8080), Handler).serve_forever()
+    ThreadingHTTPServer(('0.0.0.0', 8080), Handler).serve_forever()
