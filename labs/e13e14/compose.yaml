@@ -5,7 +5,8 @@ x-common: &common
   restart: unless-stopped
   user: "${E14_UID:-0}:${E14_GID:-0}"
   working_dir: /course
-  environment:
+  environment: &runtime-environment
+    HOME: /tmp
     PYTHONPATH: /course/labs/e8e10:/course/labs/e11e12/vendor:/app
     PYTHONDONTWRITEBYTECODE: "1"
   volumes:
@@ -25,6 +26,7 @@ services:
   buildchecker:
     <<: *common
     environment:
+      <<: *runtime-environment
       E14_ROLE: buildchecker
       PYTHONDONTWRITEBYTECODE: "1"
     command: ["python3", "labs/e13e14/service.py"]
@@ -34,6 +36,7 @@ services:
   echecker:
     <<: *common
     environment:
+      <<: *runtime-environment
       E14_ROLE: echecker
       PYTHONDONTWRITEBYTECODE: "1"
     command: ["python3", "labs/e13e14/service.py"]
@@ -43,6 +46,7 @@ services:
     <<: *common
     group_add: ["${E14_DOCKER_GID:-0}"]
     environment:
+      <<: *runtime-environment
       E14_ROLE: draft
       PYTHONDONTWRITEBYTECODE: "1"
     command: ["python3", "labs/e13e14/service.py"]
@@ -54,6 +58,7 @@ services:
   mdfixer:
     <<: *common
     environment:
+      <<: *runtime-environment
       E14_ROLE: mdfixer
       PYTHONDONTWRITEBYTECODE: "1"
     command: ["python3", "labs/e13e14/service.py"]
