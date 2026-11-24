@@ -112,4 +112,43 @@ class StudentRestart241880446(unittest.TestCase):
             self.assertNotIn('error', store.jobs['job-done'])
 
 
+class HandoffPreflightB04(unittest.TestCase):
+    def test_live_report_requires_transport_hash(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            report = root / 'report.json'
+            report.write_text(json.dumps({'source_report': {'job_id': 'job-a'}}))
+            request = {'mode': 'e11-b', 'repo': str(root), 'base': 'a' * 40,
+                       'target': 'b' * 40, 'fixed_report': str(report)}
+            with patch.object(pipeline, 'snapshot', side_effect=['a' * 40, 'b' * 40]):
+                result = pipeline.execute(request, root / 'run')
+            self.assertEqual(result['error']['code'], 'MISSING_ARTIFACT_HASH')
+
+    def test_tampered_fixed_report_is_rejected_before_docker(self):
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            report = root / 'report.json'
+            original = json.dumps({'schema_version': 'e11e12-1', 'kind': 'fixed-md',
+                                   'commit': 'b' * 40, 'status': 'SUCCEEDED',
+                                   'data': {'commit': 'b' * 40}}).encode()
+            report.write_bytes(original + b'\n')
+            request = {'mode': 'e11-b', 'repo': str(root), 'base': 'a' * 40,
+                       'target': 'b' * 40, 'fixed_report': str(report),
+                       'fixed_report_sha256': hashlib.sha256(original).hexdigest()}
+            with patch.object(pipeline, 'snapshot', side_effect=['a' * 40, 'b' * 40]):
+                result = pipeline.execute(request, root / 'run')
+            self.assertEqual(result['error']['code'], 'ARTIFACT_HASH_MISMATCH')
+            self.assertEqual(result['stages'], [])
+            self.assertFalse((root / 'run/draft-build').exists())
+
+    def test_full_check_receives_sds_build_configuration(self):
+        request = {'build_command': 'make sds-test', 'clean_command': 'make clean'}
+        with patch.object(pipeline, 'project_full', return_value={'status': 'SUCCEEDED'}) as check:
+            pipeline.full(Path('input'), Path('evidence'), request)
+        check.assert_called_once_with(Path('input'), Path('evidence'), request)
+
+
 if __name__=='__main__':unittest.main()
