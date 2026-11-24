@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "case": "timeout",
+  "status": "TIMED_OUT",
+  "job_id": "job-e0c912e342434946b65cbcef3c9ce831",
+  "trace_id": "trace-9776affc8bb5445b8f14191d5f885e7c",
+  "attempts": 3,
+  "duration_ms": 7004
+}

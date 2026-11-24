@@ -1,0 +1,293 @@
+worker-1  | 2026-11-24T10:14:32.064177742Z 172.21.0.2 - - [24/Nov/2026 10:14:32] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:32.826296204Z 127.0.0.1 - - [24/Nov/2026 10:14:32] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:36.019310006Z 127.0.0.1 - - [24/Nov/2026 10:14:36] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:36.061272643Z 172.21.0.2 - - [24/Nov/2026 10:14:36] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:39.217273333Z 127.0.0.1 - - [24/Nov/2026 10:14:39] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:40.062865617Z 172.21.0.2 - - [24/Nov/2026 10:14:40] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:42.413568690Z 127.0.0.1 - - [24/Nov/2026 10:14:42] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:44.062333539Z 172.21.0.2 - - [24/Nov/2026 10:14:44] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:45.605432177Z 127.0.0.1 - - [24/Nov/2026 10:14:45] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:48.064615709Z 172.21.0.2 - - [24/Nov/2026 10:14:48] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:48.797865953Z 127.0.0.1 - - [24/Nov/2026 10:14:48] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:51.998579905Z 127.0.0.1 - - [24/Nov/2026 10:14:51] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:52.064040341Z 172.21.0.2 - - [24/Nov/2026 10:14:52] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:55.198274108Z 127.0.0.1 - - [24/Nov/2026 10:14:55] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:56.062159346Z 172.21.0.2 - - [24/Nov/2026 10:14:56] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:14:58.392693616Z 127.0.0.1 - - [24/Nov/2026 10:14:58] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:00.061487901Z 172.21.0.2 - - [24/Nov/2026 10:15:00] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:01.584940485Z 127.0.0.1 - - [24/Nov/2026 10:15:01] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:04.061827693Z 172.21.0.2 - - [24/Nov/2026 10:15:04] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:04.780915047Z 127.0.0.1 - - [24/Nov/2026 10:15:04] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:07.990772568Z 127.0.0.1 - - [24/Nov/2026 10:15:07] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:08.061317963Z 172.21.0.2 - - [24/Nov/2026 10:15:08] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:10.148798016Z 172.21.0.5 - - [24/Nov/2026 10:15:10] "POST /execute HTTP/1.1" 202 -
+worker-1  | 2026-11-24T10:15:10.149747375Z 172.21.0.5 - - [24/Nov/2026 10:15:10] "GET /jobs/job-85de037d658945729b10274b8eaf83d6 HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:36.452490454Z 127.0.0.1 - - [24/Nov/2026 10:14:36] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:36.469770452Z 172.21.0.2 - - [24/Nov/2026 10:14:36] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:39.648139245Z 127.0.0.1 - - [24/Nov/2026 10:14:39] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:40.470438751Z 172.21.0.2 - - [24/Nov/2026 10:14:40] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:42.839362980Z 127.0.0.1 - - [24/Nov/2026 10:14:42] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:44.469582104Z 172.21.0.2 - - [24/Nov/2026 10:14:44] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:46.031086682Z 127.0.0.1 - - [24/Nov/2026 10:14:46] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:48.470244785Z 172.21.0.2 - - [24/Nov/2026 10:14:48] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:49.221468683Z 127.0.0.1 - - [24/Nov/2026 10:14:49] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:52.411133242Z 127.0.0.1 - - [24/Nov/2026 10:14:52] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:52.469419334Z 172.21.0.2 - - [24/Nov/2026 10:14:52] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:55.601096086Z 127.0.0.1 - - [24/Nov/2026 10:14:55] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:56.469692223Z 172.21.0.2 - - [24/Nov/2026 10:14:56] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:14:58.792096993Z 127.0.0.1 - - [24/Nov/2026 10:14:58] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:00.470102691Z 172.21.0.2 - - [24/Nov/2026 10:15:00] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:01.982233396Z 127.0.0.1 - - [24/Nov/2026 10:15:01] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:04.470198990Z 172.21.0.2 - - [24/Nov/2026 10:15:04] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:05.170947813Z 127.0.0.1 - - [24/Nov/2026 10:15:05] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:08.361900749Z 127.0.0.1 - - [24/Nov/2026 10:15:08] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:08.470011995Z 172.21.0.2 - - [24/Nov/2026 10:15:08] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:10.086739870Z 172.21.0.1 - - [24/Nov/2026 10:15:10] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:10.139532124Z 172.21.0.1 - - [24/Nov/2026 10:15:10] "POST /v1/jobs HTTP/1.1" 202 -
+api-1     | 2026-11-24T10:15:10.143707681Z {"event": "job_started", "job_id": "job-85de037d658945729b10274b8eaf83d6", "level": "INFO", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:15:10.139682+00:00", "trace_id": "trace-c7c749059bfc42d08b846c1d8199d647"}
+api-1     | 2026-11-24T10:15:10.143720896Z {"attempt": 1, "event": "worker_call", "job_id": "job-85de037d658945729b10274b8eaf83d6", "level": "INFO", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:15:10.139743+00:00", "trace_id": "trace-c7c749059bfc42d08b846c1d8199d647"}
+api-1     | 2026-11-24T10:15:10.144362268Z 172.21.0.1 - - [24/Nov/2026 10:15:10] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6 HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:11.642201155Z 127.0.0.1 - - [24/Nov/2026 10:15:11] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:12.147638337Z 172.21.0.1 - - [24/Nov/2026 10:15:12] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6 HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:12.470024701Z 172.21.0.2 - - [24/Nov/2026 10:15:12] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:14.150617188Z 172.21.0.1 - - [24/Nov/2026 10:15:14] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6 HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:14.166448115Z {"attempts": 1, "duration_ms": 4027, "error_code": null, "event": "job_finished", "job_id": "job-85de037d658945729b10274b8eaf83d6", "level": "INFO", "service": "api", "stage": "pipeline", "status": "SUCCEEDED", "timestamp": "2026-11-24T10:15:14.166366+00:00", "trace_id": "trace-c7c749059bfc42d08b846c1d8199d647"}
+api-1     | 2026-11-24T10:15:14.839088903Z 127.0.0.1 - - [24/Nov/2026 10:15:14] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:16.152413408Z 172.21.0.1 - - [24/Nov/2026 10:15:16] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6 HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:16.153755116Z 172.21.0.1 - - [24/Nov/2026 10:15:16] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6/artifacts HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:16.155543292Z 172.21.0.1 - - [24/Nov/2026 10:15:16] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6/files/draft.json HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:16.156627579Z 172.21.0.1 - - [24/Nov/2026 10:15:16] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6/files/full-check.json HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:16.157446251Z 172.21.0.1 - - [24/Nov/2026 10:15:16] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6/files/incremental-check.json HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:16.158359886Z 172.21.0.1 - - [24/Nov/2026 10:15:16] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6/files/repair.json HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:16.159210137Z 172.21.0.1 - - [24/Nov/2026 10:15:16] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6/files/recheck.json HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:16.160088137Z 172.21.0.1 - - [24/Nov/2026 10:15:16] "GET /v1/jobs/job-85de037d658945729b10274b8eaf83d6/files/candidate.patch HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:16.469628159Z 172.21.0.2 - - [24/Nov/2026 10:15:16] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:18.031023732Z 127.0.0.1 - - [24/Nov/2026 10:15:18] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:20.470100182Z 172.21.0.2 - - [24/Nov/2026 10:15:20] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:21.224110343Z 127.0.0.1 - - [24/Nov/2026 10:15:21] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:24.417982240Z 127.0.0.1 - - [24/Nov/2026 10:15:24] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:24.469433060Z 172.21.0.2 - - [24/Nov/2026 10:15:24] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:27.609242412Z 127.0.0.1 - - [24/Nov/2026 10:15:27] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:28.470005359Z 172.21.0.2 - - [24/Nov/2026 10:15:28] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:30.798734823Z 127.0.0.1 - - [24/Nov/2026 10:15:30] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:32.470028607Z 172.21.0.2 - - [24/Nov/2026 10:15:32] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:33.988916809Z 127.0.0.1 - - [24/Nov/2026 10:15:33] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:36.470102672Z 172.21.0.2 - - [24/Nov/2026 10:15:36] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:37.179722537Z 127.0.0.1 - - [24/Nov/2026 10:15:37] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:40.371200281Z 127.0.0.1 - - [24/Nov/2026 10:15:40] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:40.469588495Z 172.21.0.2 - - [24/Nov/2026 10:15:40] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:43.563792349Z 127.0.0.1 - - [24/Nov/2026 10:15:43] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:44.469548102Z 172.21.0.2 - - [24/Nov/2026 10:15:44] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:46.753863989Z 127.0.0.1 - - [24/Nov/2026 10:15:46] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:48.470481496Z 172.21.0.2 - - [24/Nov/2026 10:15:48] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:49.947121089Z 127.0.0.1 - - [24/Nov/2026 10:15:49] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:52.469686607Z 172.21.0.2 - - [24/Nov/2026 10:15:52] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:53.138943551Z 127.0.0.1 - - [24/Nov/2026 10:15:53] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:56.328172189Z 127.0.0.1 - - [24/Nov/2026 10:15:56] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:56.470314743Z 172.21.0.2 - - [24/Nov/2026 10:15:56] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:56.570094184Z 172.21.0.1 - - [24/Nov/2026 10:15:56] "POST /v1/jobs HTTP/1.1" 202 -
+api-1     | 2026-11-24T10:15:56.843209338Z 172.21.0.1 - - [24/Nov/2026 10:15:56] "POST /v1/jobs HTTP/1.1" 202 -
+api-1     | 2026-11-24T10:15:56.843551608Z {"event": "job_started", "job_id": "job-9651d269097f4eb1bca6c8526155d528", "level": "INFO", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:15:56.843354+00:00", "trace_id": "trace-da5bd7f1016b46c392f4d603f475adbc"}
+api-1     | 2026-11-24T10:15:56.843563103Z {"attempt": 1, "event": "worker_call", "job_id": "job-9651d269097f4eb1bca6c8526155d528", "level": "INFO", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:15:56.843389+00:00", "trace_id": "trace-da5bd7f1016b46c392f4d603f475adbc"}
+api-1     | 2026-11-24T10:15:56.844761825Z {"attempt": 1, "error_code": "DOWNSTREAM_UNAVAILABLE", "event": "worker_error", "job_id": "job-9651d269097f4eb1bca6c8526155d528", "level": "WARN", "message": "<urlopen error [Errno -3] Temporary failure in name resolution>", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:15:56.844646+00:00", "trace_id": "trace-da5bd7f1016b46c392f4d603f475adbc"}
+api-1     | 2026-11-24T10:15:56.844916624Z 172.21.0.1 - - [24/Nov/2026 10:15:56] "GET /v1/jobs/job-9651d269097f4eb1bca6c8526155d528 HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:57.344937895Z {"attempt": 2, "event": "worker_call", "job_id": "job-9651d269097f4eb1bca6c8526155d528", "level": "INFO", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:15:57.344825+00:00", "trace_id": "trace-da5bd7f1016b46c392f4d603f475adbc"}
+api-1     | 2026-11-24T10:15:57.345662250Z {"attempt": 2, "error_code": "DOWNSTREAM_UNAVAILABLE", "event": "worker_error", "job_id": "job-9651d269097f4eb1bca6c8526155d528", "level": "WARN", "message": "<urlopen error [Errno -3] Temporary failure in name resolution>", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:15:57.345589+00:00", "trace_id": "trace-da5bd7f1016b46c392f4d603f475adbc"}
+api-1     | 2026-11-24T10:15:57.845812998Z {"attempt": 3, "event": "worker_call", "job_id": "job-9651d269097f4eb1bca6c8526155d528", "level": "INFO", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:15:57.845709+00:00", "trace_id": "trace-da5bd7f1016b46c392f4d603f475adbc"}
+api-1     | 2026-11-24T10:15:57.846577135Z {"attempt": 3, "error_code": "DOWNSTREAM_UNAVAILABLE", "event": "worker_error", "job_id": "job-9651d269097f4eb1bca6c8526155d528", "level": "WARN", "message": "<urlopen error [Errno -3] Temporary failure in name resolution>", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:15:57.846494+00:00", "trace_id": "trace-da5bd7f1016b46c392f4d603f475adbc"}
+api-1     | 2026-11-24T10:15:57.846826757Z {"attempts": 3, "duration_ms": 1003, "error_code": "DOWNSTREAM_UNAVAILABLE", "event": "job_finished", "job_id": "job-9651d269097f4eb1bca6c8526155d528", "level": "ERROR", "service": "api", "stage": "pipeline", "status": "FAILED", "timestamp": "2026-11-24T10:15:57.846782+00:00", "trace_id": "trace-da5bd7f1016b46c392f4d603f475adbc"}
+api-1     | 2026-11-24T10:15:58.848249057Z 172.21.0.1 - - [24/Nov/2026 10:15:58] "GET /v1/jobs/job-9651d269097f4eb1bca6c8526155d528 HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:15:59.519969220Z 127.0.0.1 - - [24/Nov/2026 10:15:59] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:00.470054674Z 172.21.0.2 - - [24/Nov/2026 10:16:00] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:02.711689471Z 127.0.0.1 - - [24/Nov/2026 10:16:02] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:04.469582715Z 172.21.0.2 - - [24/Nov/2026 10:16:04] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:05.904339948Z 127.0.0.1 - - [24/Nov/2026 10:16:05] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:08.470216021Z 172.21.0.2 - - [24/Nov/2026 10:16:08] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:09.104758901Z 127.0.0.1 - - [24/Nov/2026 10:16:09] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:12.297940734Z 127.0.0.1 - - [24/Nov/2026 10:16:12] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:12.469438619Z 172.21.0.2 - - [24/Nov/2026 10:16:12] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:15.494094172Z 127.0.0.1 - - [24/Nov/2026 10:16:15] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:16.469656706Z 172.21.0.2 - - [24/Nov/2026 10:16:16] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:18.690657955Z 127.0.0.1 - - [24/Nov/2026 10:16:18] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:20.469692998Z 172.21.0.2 - - [24/Nov/2026 10:16:20] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:21.883133946Z 127.0.0.1 - - [24/Nov/2026 10:16:21] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:24.470013447Z 172.21.0.2 - - [24/Nov/2026 10:16:24] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:25.075162301Z 127.0.0.1 - - [24/Nov/2026 10:16:25] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:28.269486532Z 127.0.0.1 - - [24/Nov/2026 10:16:28] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:28.470155626Z 172.21.0.2 - - [24/Nov/2026 10:16:28] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:31.461272138Z 127.0.0.1 - - [24/Nov/2026 10:16:31] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:32.470464651Z 172.21.0.2 - - [24/Nov/2026 10:16:32] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:34.652756513Z 127.0.0.1 - - [24/Nov/2026 10:16:34] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:36.469539362Z 172.21.0.2 - - [24/Nov/2026 10:16:36] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:37.845436026Z 127.0.0.1 - - [24/Nov/2026 10:16:37] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:40.470226263Z 172.21.0.2 - - [24/Nov/2026 10:16:40] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:41.037326369Z 127.0.0.1 - - [24/Nov/2026 10:16:41] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:44.229673519Z 127.0.0.1 - - [24/Nov/2026 10:16:44] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:44.470349452Z 172.21.0.2 - - [24/Nov/2026 10:16:44] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:47.420282037Z 127.0.0.1 - - [24/Nov/2026 10:16:47] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:48.469956826Z 172.21.0.2 - - [24/Nov/2026 10:16:48] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:50.613913342Z 127.0.0.1 - - [24/Nov/2026 10:16:50] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:52.470285011Z 172.21.0.2 - - [24/Nov/2026 10:16:52] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:53.806501058Z 127.0.0.1 - - [24/Nov/2026 10:16:53] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:56.469662563Z 172.21.0.2 - - [24/Nov/2026 10:16:56] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:10.151981788Z {"environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "job_started", "job_id": "job-85de037d658945729b10274b8eaf83d6", "level": "INFO", "service": "worker", "stage": "pipeline", "timestamp": "2026-11-24T10:15:10.151545+00:00", "toolchain_sha256": "bc70f4e9e436d2567c88588171d7fd4575a614c442874baa089407106bbf9358", "trace_id": "trace-c7c749059bfc42d08b846c1d8199d647"}
+worker-1  | 2026-11-24T10:15:11.151185603Z 172.21.0.5 - - [24/Nov/2026 10:15:11] "GET /jobs/job-85de037d658945729b10274b8eaf83d6 HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:11.183502218Z 127.0.0.1 - - [24/Nov/2026 10:15:11] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:12.070116757Z 172.21.0.2 - - [24/Nov/2026 10:15:12] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:12.152924600Z 172.21.0.5 - - [24/Nov/2026 10:15:12] "GET /jobs/job-85de037d658945729b10274b8eaf83d6 HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:12.578221223Z {"commit": "791f5b25f6cdb264d6edde4237cd30f41e569237", "duration_ms": 2430, "environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "stage_finished", "job_id": "job-85de037d658945729b10274b8eaf83d6", "level": "INFO", "service": "worker", "stage": "draft", "timestamp": "2026-11-24T10:15:12.578128+00:00", "trace_id": "trace-c7c749059bfc42d08b846c1d8199d647"}
+worker-1  | 2026-11-24T10:15:12.740995392Z {"commit": "672965240c57657c060d89afb7c51d454304f5c6", "duration_ms": 2592, "environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "stage_finished", "job_id": "job-85de037d658945729b10274b8eaf83d6", "level": "INFO", "service": "worker", "stage": "full-check", "timestamp": "2026-11-24T10:15:12.740881+00:00", "trace_id": "trace-c7c749059bfc42d08b846c1d8199d647"}
+worker-1  | 2026-11-24T10:15:12.879399228Z {"commit": "791f5b25f6cdb264d6edde4237cd30f41e569237", "duration_ms": 2731, "environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "stage_finished", "job_id": "job-85de037d658945729b10274b8eaf83d6", "level": "INFO", "service": "worker", "stage": "incremental-check", "timestamp": "2026-11-24T10:15:12.879298+00:00", "trace_id": "trace-c7c749059bfc42d08b846c1d8199d647"}
+worker-1  | 2026-11-24T10:15:12.881074618Z {"commit": "791f5b25f6cdb264d6edde4237cd30f41e569237", "duration_ms": 2732, "environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "stage_finished", "job_id": "job-85de037d658945729b10274b8eaf83d6", "level": "INFO", "service": "worker", "stage": "repair", "timestamp": "2026-11-24T10:15:12.880977+00:00", "trace_id": "trace-c7c749059bfc42d08b846c1d8199d647"}
+worker-1  | 2026-11-24T10:15:13.164857056Z 172.21.0.5 - - [24/Nov/2026 10:15:13] "GET /jobs/job-85de037d658945729b10274b8eaf83d6 HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:14.137763504Z {"commit": "791f5b25f6cdb264d6edde4237cd30f41e569237", "duration_ms": 3989, "environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "stage_finished", "job_id": "job-85de037d658945729b10274b8eaf83d6", "level": "INFO", "service": "worker", "stage": "recheck", "timestamp": "2026-11-24T10:15:14.137658+00:00", "trace_id": "trace-c7c749059bfc42d08b846c1d8199d647"}
+worker-1  | 2026-11-24T10:15:14.147443661Z {"duration_ms": 3999, "error_code": null, "event": "job_finished", "job_id": "job-85de037d658945729b10274b8eaf83d6", "level": "INFO", "service": "worker", "stage": "pipeline", "status": "SUCCEEDED", "timestamp": "2026-11-24T10:15:14.147355+00:00", "trace_id": "trace-c7c749059bfc42d08b846c1d8199d647"}
+worker-1  | 2026-11-24T10:15:14.165949455Z 172.21.0.5 - - [24/Nov/2026 10:15:14] "GET /jobs/job-85de037d658945729b10274b8eaf83d6 HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:14.391098704Z 127.0.0.1 - - [24/Nov/2026 10:15:14] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:16.063240609Z 172.21.0.2 - - [24/Nov/2026 10:15:16] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:17.585464882Z 127.0.0.1 - - [24/Nov/2026 10:15:17] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:20.061470551Z 172.21.0.2 - - [24/Nov/2026 10:15:20] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:20.778317233Z 127.0.0.1 - - [24/Nov/2026 10:15:20] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:23.985714915Z 127.0.0.1 - - [24/Nov/2026 10:15:23] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:24.062052758Z 172.21.0.2 - - [24/Nov/2026 10:15:24] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:27.178940078Z 127.0.0.1 - - [24/Nov/2026 10:15:27] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:28.062281953Z 172.21.0.2 - - [24/Nov/2026 10:15:28] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:30.371580263Z 127.0.0.1 - - [24/Nov/2026 10:15:30] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:32.061459155Z 172.21.0.2 - - [24/Nov/2026 10:15:32] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:33.565349042Z 127.0.0.1 - - [24/Nov/2026 10:15:33] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:36.061512572Z 172.21.0.2 - - [24/Nov/2026 10:15:36] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:36.757620148Z 127.0.0.1 - - [24/Nov/2026 10:15:36] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:39.949956275Z 127.0.0.1 - - [24/Nov/2026 10:15:39] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:40.062203574Z 172.21.0.2 - - [24/Nov/2026 10:15:40] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:43.150362123Z 127.0.0.1 - - [24/Nov/2026 10:15:43] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:44.061945366Z 172.21.0.2 - - [24/Nov/2026 10:15:44] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:46.343616744Z 127.0.0.1 - - [24/Nov/2026 10:15:46] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:48.061799803Z 172.21.0.2 - - [24/Nov/2026 10:15:48] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:49.535912584Z 127.0.0.1 - - [24/Nov/2026 10:15:49] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:52.062159137Z 172.21.0.2 - - [24/Nov/2026 10:15:52] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:52.727708187Z 127.0.0.1 - - [24/Nov/2026 10:15:52] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:55.923196451Z 127.0.0.1 - - [24/Nov/2026 10:15:55] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:15:56.062721624Z 172.21.0.2 - - [24/Nov/2026 10:15:56] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:00.061890654Z 172.21.0.2 - - [24/Nov/2026 10:18:00] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:00.067327563Z 127.0.0.1 - - [24/Nov/2026 10:18:00] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:00.979098352Z 172.21.0.5 - - [24/Nov/2026 10:18:00] "POST /execute HTTP/1.1" 202 -
+worker-1  | 2026-11-24T10:18:00.980368789Z {"environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "job_started", "job_id": "job-1da03bea2f6441d183a8670b195cc608", "level": "INFO", "service": "worker", "stage": "pipeline", "timestamp": "2026-11-24T10:18:00.979875+00:00", "toolchain_sha256": "bc70f4e9e436d2567c88588171d7fd4575a614c442874baa089407106bbf9358", "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9"}
+worker-1  | 2026-11-24T10:18:00.980385580Z 172.21.0.5 - - [24/Nov/2026 10:18:00] "GET /jobs/job-1da03bea2f6441d183a8670b195cc608 HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:01.864535514Z {"commit": "791f5b25f6cdb264d6edde4237cd30f41e569237", "duration_ms": 886, "environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "stage_finished", "job_id": "job-1da03bea2f6441d183a8670b195cc608", "level": "INFO", "service": "worker", "stage": "draft", "timestamp": "2026-11-24T10:18:01.864445+00:00", "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9"}
+worker-1  | 2026-11-24T10:18:01.981543585Z 172.21.0.5 - - [24/Nov/2026 10:18:01] "GET /jobs/job-1da03bea2f6441d183a8670b195cc608 HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:02.021861510Z {"commit": "672965240c57657c060d89afb7c51d454304f5c6", "duration_ms": 1043, "environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "stage_finished", "job_id": "job-1da03bea2f6441d183a8670b195cc608", "level": "INFO", "service": "worker", "stage": "full-check", "timestamp": "2026-11-24T10:18:02.021768+00:00", "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9"}
+worker-1  | 2026-11-24T10:18:02.164315672Z {"commit": "791f5b25f6cdb264d6edde4237cd30f41e569237", "duration_ms": 1186, "environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "stage_finished", "job_id": "job-1da03bea2f6441d183a8670b195cc608", "level": "INFO", "service": "worker", "stage": "incremental-check", "timestamp": "2026-11-24T10:18:02.164211+00:00", "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9"}
+worker-1  | 2026-11-24T10:18:02.168138913Z {"commit": "791f5b25f6cdb264d6edde4237cd30f41e569237", "duration_ms": 1189, "environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "stage_finished", "job_id": "job-1da03bea2f6441d183a8670b195cc608", "level": "INFO", "service": "worker", "stage": "repair", "timestamp": "2026-11-24T10:18:02.167968+00:00", "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9"}
+worker-1  | 2026-11-24T10:18:02.982806067Z 172.21.0.5 - - [24/Nov/2026 10:18:02] "GET /jobs/job-1da03bea2f6441d183a8670b195cc608 HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:03.285137602Z 127.0.0.1 - - [24/Nov/2026 10:18:03] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:03.465032523Z {"commit": "791f5b25f6cdb264d6edde4237cd30f41e569237", "duration_ms": 2486, "environment": "sha256:27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e", "event": "stage_finished", "job_id": "job-1da03bea2f6441d183a8670b195cc608", "level": "INFO", "service": "worker", "stage": "recheck", "timestamp": "2026-11-24T10:18:03.464938+00:00", "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9"}
+worker-1  | 2026-11-24T10:18:03.474636166Z {"duration_ms": 2496, "error_code": null, "event": "job_finished", "job_id": "job-1da03bea2f6441d183a8670b195cc608", "level": "INFO", "service": "worker", "stage": "pipeline", "status": "SUCCEEDED", "timestamp": "2026-11-24T10:18:03.474549+00:00", "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9"}
+worker-1  | 2026-11-24T10:18:03.984358406Z 172.21.0.5 - - [24/Nov/2026 10:18:03] "GET /jobs/job-1da03bea2f6441d183a8670b195cc608 HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:04.061799004Z 172.21.0.2 - - [24/Nov/2026 10:18:04] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:06.481616355Z 127.0.0.1 - - [24/Nov/2026 10:18:06] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:08.062310850Z 172.21.0.2 - - [24/Nov/2026 10:18:08] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:09.673923078Z 127.0.0.1 - - [24/Nov/2026 10:18:09] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:12.062301819Z 172.21.0.2 - - [24/Nov/2026 10:18:12] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:12.866782589Z 127.0.0.1 - - [24/Nov/2026 10:18:12] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:16.058666193Z 127.0.0.1 - - [24/Nov/2026 10:18:16] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:16.062845526Z 172.21.0.2 - - [24/Nov/2026 10:18:16] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:19.253754928Z 127.0.0.1 - - [24/Nov/2026 10:18:19] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:16:57.000611944Z 127.0.0.1 - - [24/Nov/2026 10:16:57] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:00.206175015Z 127.0.0.1 - - [24/Nov/2026 10:17:00] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:00.470070082Z 172.21.0.2 - - [24/Nov/2026 10:17:00] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:03.398859275Z 127.0.0.1 - - [24/Nov/2026 10:17:03] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:04.469725251Z 172.21.0.2 - - [24/Nov/2026 10:17:04] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:06.591801677Z 127.0.0.1 - - [24/Nov/2026 10:17:06] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:08.470313423Z 172.21.0.2 - - [24/Nov/2026 10:17:08] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:09.784041191Z 127.0.0.1 - - [24/Nov/2026 10:17:09] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:12.470135951Z 172.21.0.2 - - [24/Nov/2026 10:17:12] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:12.976804273Z 127.0.0.1 - - [24/Nov/2026 10:17:12] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:16.179152516Z 127.0.0.1 - - [24/Nov/2026 10:17:16] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:16.470571651Z 172.21.0.2 - - [24/Nov/2026 10:17:16] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:19.371027314Z 127.0.0.1 - - [24/Nov/2026 10:17:19] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:20.469635689Z 172.21.0.2 - - [24/Nov/2026 10:17:20] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:22.564255340Z 127.0.0.1 - - [24/Nov/2026 10:17:22] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:24.469578007Z 172.21.0.2 - - [24/Nov/2026 10:17:24] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:25.761960747Z 127.0.0.1 - - [24/Nov/2026 10:17:25] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:28.470287823Z 172.21.0.2 - - [24/Nov/2026 10:17:28] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:28.954334637Z 127.0.0.1 - - [24/Nov/2026 10:17:28] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:32.151207099Z 127.0.0.1 - - [24/Nov/2026 10:17:32] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:32.469372917Z 172.21.0.2 - - [24/Nov/2026 10:17:32] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:35.343619101Z 127.0.0.1 - - [24/Nov/2026 10:17:35] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:36.470181468Z 172.21.0.2 - - [24/Nov/2026 10:17:36] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:38.536079483Z 127.0.0.1 - - [24/Nov/2026 10:17:38] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:40.470120598Z 172.21.0.2 - - [24/Nov/2026 10:17:40] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:41.727737303Z 127.0.0.1 - - [24/Nov/2026 10:17:41] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:44.469680627Z 172.21.0.2 - - [24/Nov/2026 10:17:44] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:44.920267371Z 127.0.0.1 - - [24/Nov/2026 10:17:44] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:48.112784103Z 127.0.0.1 - - [24/Nov/2026 10:17:48] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:48.469990145Z 172.21.0.2 - - [24/Nov/2026 10:17:48] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:51.304727832Z 127.0.0.1 - - [24/Nov/2026 10:17:51] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:52.470112602Z 172.21.0.2 - - [24/Nov/2026 10:17:52] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:54.499297392Z 127.0.0.1 - - [24/Nov/2026 10:17:54] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:56.469662425Z 172.21.0.2 - - [24/Nov/2026 10:17:56] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:17:57.697344178Z 127.0.0.1 - - [24/Nov/2026 10:17:57] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:00.469528701Z 172.21.0.2 - - [24/Nov/2026 10:18:00] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:00.895284901Z 127.0.0.1 - - [24/Nov/2026 10:18:00] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:00.976888195Z 172.21.0.1 - - [24/Nov/2026 10:18:00] "POST /v1/jobs HTTP/1.1" 202 -
+api-1     | 2026-11-24T10:18:00.977042998Z {"event": "job_started", "job_id": "job-1da03bea2f6441d183a8670b195cc608", "level": "INFO", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:18:00.976983+00:00", "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9"}
+api-1     | 2026-11-24T10:18:00.977050322Z {"attempt": 1, "event": "worker_call", "job_id": "job-1da03bea2f6441d183a8670b195cc608", "level": "INFO", "service": "api", "stage": "pipeline", "timestamp": "2026-11-24T10:18:00.977009+00:00", "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9"}
+api-1     | 2026-11-24T10:18:00.979199253Z 172.21.0.1 - - [24/Nov/2026 10:18:00] "GET /v1/jobs/job-1da03bea2f6441d183a8670b195cc608 HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:02.981548252Z 172.21.0.1 - - [24/Nov/2026 10:18:02] "GET /v1/jobs/job-1da03bea2f6441d183a8670b195cc608 HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:03.984765623Z {"attempts": 1, "duration_ms": 3008, "error_code": null, "event": "job_finished", "job_id": "job-1da03bea2f6441d183a8670b195cc608", "level": "INFO", "service": "api", "stage": "pipeline", "status": "SUCCEEDED", "timestamp": "2026-11-24T10:18:03.984682+00:00", "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9"}
+api-1     | 2026-11-24T10:18:04.092830966Z 127.0.0.1 - - [24/Nov/2026 10:18:04] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:04.470371817Z 172.21.0.2 - - [24/Nov/2026 10:18:04] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:04.984514314Z 172.21.0.1 - - [24/Nov/2026 10:18:04] "GET /v1/jobs/job-1da03bea2f6441d183a8670b195cc608 HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:04.985962432Z 172.21.0.1 - - [24/Nov/2026 10:18:04] "GET /v1/jobs/job-1da03bea2f6441d183a8670b195cc608/artifacts HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:04.987599453Z 172.21.0.1 - - [24/Nov/2026 10:18:04] "GET /v1/jobs/job-1da03bea2f6441d183a8670b195cc608/files/draft.json HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:04.988728097Z 172.21.0.1 - - [24/Nov/2026 10:18:04] "GET /v1/jobs/job-1da03bea2f6441d183a8670b195cc608/files/full-check.json HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:04.989540840Z 172.21.0.1 - - [24/Nov/2026 10:18:04] "GET /v1/jobs/job-1da03bea2f6441d183a8670b195cc608/files/incremental-check.json HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:04.990488476Z 172.21.0.1 - - [24/Nov/2026 10:18:04] "GET /v1/jobs/job-1da03bea2f6441d183a8670b195cc608/files/repair.json HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:04.991380303Z 172.21.0.1 - - [24/Nov/2026 10:18:04] "GET /v1/jobs/job-1da03bea2f6441d183a8670b195cc608/files/recheck.json HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:04.992401596Z 172.21.0.1 - - [24/Nov/2026 10:18:04] "GET /v1/jobs/job-1da03bea2f6441d183a8670b195cc608/files/candidate.patch HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:07.285196378Z 127.0.0.1 - - [24/Nov/2026 10:18:07] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:08.470089047Z 172.21.0.2 - - [24/Nov/2026 10:18:08] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:10.479570795Z 127.0.0.1 - - [24/Nov/2026 10:18:10] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:12.469588530Z 172.21.0.2 - - [24/Nov/2026 10:18:12] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:13.670883600Z 127.0.0.1 - - [24/Nov/2026 10:18:13] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:16.470726690Z 172.21.0.2 - - [24/Nov/2026 10:18:16] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:16.862603154Z 127.0.0.1 - - [24/Nov/2026 10:18:16] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:20.053472481Z 127.0.0.1 - - [24/Nov/2026 10:18:20] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:20.469678489Z 172.21.0.2 - - [24/Nov/2026 10:18:20] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:23.251055907Z 127.0.0.1 - - [24/Nov/2026 10:18:23] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:24.469991938Z 172.21.0.2 - - [24/Nov/2026 10:18:24] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:26.442154911Z 127.0.0.1 - - [24/Nov/2026 10:18:26] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:28.470546780Z 172.21.0.2 - - [24/Nov/2026 10:18:28] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:29.634763066Z 127.0.0.1 - - [24/Nov/2026 10:18:29] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:32.469472216Z 172.21.0.2 - - [24/Nov/2026 10:18:32] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:32.824715816Z 127.0.0.1 - - [24/Nov/2026 10:18:32] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:36.015310233Z 127.0.0.1 - - [24/Nov/2026 10:18:36] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:36.469538992Z 172.21.0.2 - - [24/Nov/2026 10:18:36] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:39.207195818Z 127.0.0.1 - - [24/Nov/2026 10:18:39] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:40.470155519Z 172.21.0.2 - - [24/Nov/2026 10:18:40] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:42.399186900Z 127.0.0.1 - - [24/Nov/2026 10:18:42] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:44.469906177Z 172.21.0.2 - - [24/Nov/2026 10:18:44] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:45.590478469Z 127.0.0.1 - - [24/Nov/2026 10:18:45] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:48.470383029Z 172.21.0.2 - - [24/Nov/2026 10:18:48] "GET /metrics HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:48.781280074Z 127.0.0.1 - - [24/Nov/2026 10:18:48] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:51.976175477Z 127.0.0.1 - - [24/Nov/2026 10:18:51] "GET /health HTTP/1.1" 200 -
+api-1     | 2026-11-24T10:18:52.469505117Z 172.21.0.2 - - [24/Nov/2026 10:18:52] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:20.062379921Z 172.21.0.2 - - [24/Nov/2026 10:18:20] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:22.449613368Z 127.0.0.1 - - [24/Nov/2026 10:18:22] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:24.061452790Z 172.21.0.2 - - [24/Nov/2026 10:18:24] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:25.641664865Z 127.0.0.1 - - [24/Nov/2026 10:18:25] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:28.062843770Z 172.21.0.2 - - [24/Nov/2026 10:18:28] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:28.833745560Z 127.0.0.1 - - [24/Nov/2026 10:18:28] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:32.026744410Z 127.0.0.1 - - [24/Nov/2026 10:18:32] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:32.064025224Z 172.21.0.2 - - [24/Nov/2026 10:18:32] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:35.219692192Z 127.0.0.1 - - [24/Nov/2026 10:18:35] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:36.062098147Z 172.21.0.2 - - [24/Nov/2026 10:18:36] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:38.412609770Z 127.0.0.1 - - [24/Nov/2026 10:18:38] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:40.062554933Z 172.21.0.2 - - [24/Nov/2026 10:18:40] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:41.605913595Z 127.0.0.1 - - [24/Nov/2026 10:18:41] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:44.062362456Z 172.21.0.2 - - [24/Nov/2026 10:18:44] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:44.797981842Z 127.0.0.1 - - [24/Nov/2026 10:18:44] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:47.990766144Z 127.0.0.1 - - [24/Nov/2026 10:18:47] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:48.061888439Z 172.21.0.2 - - [24/Nov/2026 10:18:48] "GET /metrics HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:51.183591227Z 127.0.0.1 - - [24/Nov/2026 10:18:51] "GET /health HTTP/1.1" 200 -
+worker-1  | 2026-11-24T10:18:52.062238991Z 172.21.0.2 - - [24/Nov/2026 10:18:52] "GET /metrics HTTP/1.1" 200 -

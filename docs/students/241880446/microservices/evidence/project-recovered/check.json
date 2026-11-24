@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "job_id": "job-1da03bea2f6441d183a8670b195cc608",
+  "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9",
+  "missing_before": [
+    [
+      "helper.o",
+      "extra.h"
+    ],
+    [
+      "main.o",
+      "config.h"
+    ],
+    [
+      "main.o",
+      "extra.h"
+    ]
+  ],
+  "findings_after": [
+    {
+      "type": "REDUNDANT",
+      "target": "main.o",
+      "dependency": "unused.h",
+      "evidence": [
+        {
+          "source": "make_database",
+          "artifact": "make-db.txt",
+          "line": 1052,
+          "declaration": "main.o: main.c unused.h config.h extra.h"
+        }
+      ],
+      "scope": "Not observed in this recipe job under this build configuration"
+    }
+  ]
+}

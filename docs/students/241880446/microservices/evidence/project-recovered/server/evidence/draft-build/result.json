@@ -1,0 +1,75 @@
+{
+  "status": "SUCCEEDED",
+  "detector": "DRAFT_TEACHING_REPLAY",
+  "trace_id": "e6-b-af48f99d684c4832b1a1ecc2e86ad45e",
+  "candidate_source": "Manual model response replay; no model/API call in this command",
+  "candidate_sha256": "726976ec0a40619a93e1a801241776a5d31a560177a7f225f8a25940eb66e34e",
+  "attempts": [
+    {
+      "iteration": 1,
+      "tag": "e6-draft-replay:af48f99d684c4832b1a1ecc2e86ad45e-1",
+      "command": [
+        "docker",
+        "build",
+        "--progress=plain",
+        "-f",
+        "/course/work/microservices/jobs/job-1da03bea2f6441d183a8670b195cc608/evidence/draft-build/iter-01/Dockerfile",
+        "-t",
+        "e6-draft-replay:af48f99d684c4832b1a1ecc2e86ad45e-1",
+        "/course/work/microservices/jobs/job-1da03bea2f6441d183a8670b195cc608/evidence/draft-build/project"
+      ],
+      "build_exit_code": 1,
+      "failure_class": "MISSING_MAKE"
+    },
+    {
+      "iteration": 2,
+      "tag": "e6-draft-replay:af48f99d684c4832b1a1ecc2e86ad45e-2",
+      "command": [
+        "docker",
+        "build",
+        "--progress=plain",
+        "-f",
+        "/course/work/microservices/jobs/job-1da03bea2f6441d183a8670b195cc608/evidence/draft-build/iter-02/Dockerfile",
+        "-t",
+        "e6-draft-replay:af48f99d684c4832b1a1ecc2e86ad45e-2",
+        "/course/work/microservices/jobs/job-1da03bea2f6441d183a8670b195cc608/evidence/draft-build/project"
+      ],
+      "build_exit_code": 0,
+      "image_id": "sha256:7c819b4aa4c9ff156679f426447228df1c26bd5814a5dd99a2461036e11db5d5"
+    }
+  ],
+  "input_sha256": {
+    "Dockerfile.broken": "4f1fa7c08569a860ec7d12a8dfe2a8069e23416524be4dc02c87a364a901e0b9",
+    "Makefile": "9206301c23ce4cb93c3fc1434037e475cf69f53e132dc541f6028d05e30258b2",
+    "README.md": "c83dcefb7951bac7f527d5f72e66ca720fd07080e7f09b907d52e180b66a70dd",
+    "config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+    "expected-output.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "extra.h": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+    "helper.c": "c2766173318ef0520323f0ed70a1baa36f7025459e20abe9297813957c3df0a1",
+    "main.c": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+    "unused.h": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37"
+  },
+  "verification": {
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--cpus",
+      "1",
+      "--memory",
+      "128m",
+      "--pids-limit",
+      "64",
+      "--cidfile",
+      "/course/work/microservices/jobs/job-1da03bea2f6441d183a8670b195cc608/evidence/draft-build/verify-container-id.txt",
+      "sha256:7c819b4aa4c9ff156679f426447228df1c26bd5814a5dd99a2461036e11db5d5"
+    ],
+    "exit_code": 0,
+    "expected_output": "1",
+    "actual_output": "1\n",
+    "output_matches": true
+  },
+  "elapsed_ms": 843
+}
