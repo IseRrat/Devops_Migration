@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "default": {
+    "mode": "ingress",
+    "host_ip": "127.0.0.1",
+    "target": 8080,
+    "published": "18085",
+    "protocol": "tcp"
+  },
+  "override": {
+    "mode": "ingress",
+    "host_ip": "127.0.0.1",
+    "target": 8080,
+    "published": "18086",
+    "protocol": "tcp"
+  }
+}

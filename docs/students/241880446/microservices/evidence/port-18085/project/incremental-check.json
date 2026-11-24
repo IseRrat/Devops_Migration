@@ -1,0 +1,108 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-f06ff8488ef04ed291686f1b66cfd9ec",
+  "trace_id": "trace-3b17e497bcee4fa0bacaaf59679d3065",
+  "kind": "incremental-check",
+  "commit": "791f5b25f6cdb264d6edde4237cd30f41e569237",
+  "status": "SUCCEEDED",
+  "data": {
+    "schema_version": "e8e10-1",
+    "profile": "GCC_LOCAL_HEADERS_EXPLICIT_MAKE",
+    "commit": "791f5b25f6cdb264d6edde4237cd30f41e569237",
+    "key": {
+      "directives": {
+        "config.h": [
+          "#define VALUE 1"
+        ],
+        "extra.h": [
+          "#define EXTRA 0"
+        ],
+        "helper.c": [
+          "#include \"extra.h\""
+        ],
+        "main.c": [
+          "#include \"extra.h\"",
+          "#include <stdio.h>",
+          "#include \"config.h\""
+        ],
+        "unused.h": []
+      },
+      "recipes": [
+        "\tgcc main.o helper.o -o app",
+        "\tgcc $(CFLAGS) -c main.c -o main.o",
+        "\tgcc $(CFLAGS) -c helper.c -o helper.o",
+        "\trm -f main.o helper.o app"
+      ],
+      "flags": "-O0",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0"
+    },
+    "actual": {
+      "main.o": [
+        "config.h",
+        "extra.h",
+        "main.c"
+      ],
+      "helper.o": [
+        "extra.h",
+        "helper.c"
+      ]
+    },
+    "declared": {
+      "main.o": [
+        "main.c",
+        "unused.h"
+      ],
+      "helper.o": [
+        "helper.c"
+      ]
+    },
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "main.o",
+        "dependency": "config.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "main.o",
+        "dependency": "extra.h"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "main.o",
+        "dependency": "unused.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "helper.o",
+        "dependency": "extra.h"
+      }
+    ],
+    "added": [
+      [
+        "MISSING",
+        "helper.o",
+        "extra.h"
+      ]
+    ],
+    "resolved": [],
+    "refreshed": [
+      "main.o",
+      "helper.o"
+    ],
+    "reused": [],
+    "elapsed_s": 0.010277955792844296
+  },
+  "artifacts": [
+    {
+      "uri": "artifact://job-f06ff8488ef04ed291686f1b66cfd9ec/incremental-report.json",
+      "sha256": "a932df355f3455aab6c5733db3d609a4fa5311273bf635db203df9de2d2dc76d",
+      "bytes": 1625
+    },
+    {
+      "uri": "artifact://job-f06ff8488ef04ed291686f1b66cfd9ec/target-full/findings.json",
+      "sha256": "dbabbb1949c48376accdefe3fc8594b6f4a90b561e776d1188069ac137349295",
+      "bytes": 3741
+    }
+  ]
+}

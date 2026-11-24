@@ -4,11 +4,11 @@
 
 ## 运行
 
-服务器仓库是 `/root/devops-students/241880446/draft`。在本目录复制 `.env.example` 为 `.env`，填写已存在的课程环境镜像 ID 与 Grafana 密码。运行 `docker compose config --quiet`，再运行 `docker compose up -d --wait --wait-timeout 90`。核对 `docker compose ps` 及 `http://127.0.0.1:18081/health`。API 通过服务名 `http://worker:8080` 调用下游。
+服务器仓库是 `/root/devops-students/241880446/draft`。在本目录复制 `.env.example` 为 `.env`，填写已存在的课程环境镜像 ID 与 Grafana 密码。运行 `docker compose config --quiet`，再运行 `docker compose up -d --wait --wait-timeout 90`。核对 `docker compose ps` 及 `http://127.0.0.1:18085/health`。默认 API 端口为 18085，可用 `.env` 的 `LAB_PROJECT_API_PORT` 修改，避开 E13–E14 的 18081–18084。API 通过服务名 `http://worker:8080` 调用下游。
 
 监控使用服务器回环端口 19090 和 13000，按实验包通过 SSH 转发查看。与样例端口相同，应先保存样例证据并关闭样例。用户已明确同意 API/Worker 沿用原 E12 容器的 root 运行方式；Worker 挂载原实验所需的 Docker 套接字，供 DRAFT 构建使用。
 
-将已有 `data/real-request.json` 复制到实验包 `work/real-request.json`，执行实验包 `python3 scripts/project.py work/real-request.json --port 18081`，使用真实提交运行五个阶段并保存报告与补丁。输入项目和候选须在 `/course/data` 下。每次新任务使用新幂等键；重复提交同一请求与键复用旧任务。Worker 按任务编号去重，避免重试提交导致重复构建。
+将已有 `data/real-request.json` 复制到实验包 `work/real-request.json`，执行实验包 `python3 scripts/project.py work/real-request.json --port 18085`，使用真实提交运行五个阶段并保存报告与补丁。输入项目和候选须在 `/course/data` 下。每次新任务使用新幂等键；重复提交同一请求与键复用旧任务。Worker 按任务编号去重，避免重试提交导致重复构建。
 
 ## 停机与恢复
 

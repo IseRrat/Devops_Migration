@@ -25,7 +25,7 @@ services:
       worker:
         condition: service_healthy
     ports:
-      - "127.0.0.1:18081:8080"
+      - "127.0.0.1:${LAB_PROJECT_API_PORT:-18085}:8080"
   worker:
     <<: *course
     command: [python3, -u, labs/microservices/service.py, worker]

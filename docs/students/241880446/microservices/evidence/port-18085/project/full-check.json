@@ -1,0 +1,144 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-f06ff8488ef04ed291686f1b66cfd9ec",
+  "trace_id": "trace-3b17e497bcee4fa0bacaaf59679d3065",
+  "kind": "full-check",
+  "commit": "672965240c57657c060d89afb7c51d454304f5c6",
+  "status": "SUCCEEDED",
+  "data": {
+    "status": "SUCCEEDED",
+    "detector": "BUILDCHECKER_TEACHING",
+    "detector_version": "0.2.0-teaching",
+    "trace_id": "e6-f50f66a7e6f24ff1a0a5b00401421127",
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "main.o",
+        "dependency": "config.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.129",
+            "line": 577,
+            "pid": 129,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.130",
+            "line": 23,
+            "pid": 130,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "main.c",
+          "unused.h"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "main.o",
+        "dependency": "extra.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.129",
+            "line": 101,
+            "pid": 129,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.130",
+            "line": 23,
+            "pid": 130,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "main.c",
+          "unused.h"
+        ]
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "main.o",
+        "dependency": "unused.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1044,
+            "declaration": "main.o: main.c unused.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      }
+    ],
+    "scope": "Single Make process; one final output per recipe job; successful read-open observations",
+    "build_command": [
+      "make",
+      "app"
+    ],
+    "clean_command": [
+      "make",
+      "clean"
+    ],
+    "input_sha256": {
+      "Makefile": "9206301c23ce4cb93c3fc1434037e475cf69f53e132dc541f6028d05e30258b2",
+      "README.md": "c83dcefb7951bac7f527d5f72e66ca720fd07080e7f09b907d52e180b66a70dd",
+      "config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "expected-output.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "extra.h": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "helper.c": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "main.c": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+      "unused.h": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37"
+    },
+    "clean_exit_code": 0,
+    "trace_command": [
+      "strace",
+      "-ff",
+      "-s",
+      "4096",
+      "-o",
+      "/course/work/microservices/jobs/job-f06ff8488ef04ed291686f1b66cfd9ec/evidence/baseline-full/trace/t",
+      "-e",
+      "trace=%file,%process",
+      "make",
+      "-p",
+      "app"
+    ],
+    "build_exit_code": 0,
+    "observed_targets": [
+      "app",
+      "helper.o",
+      "main.o"
+    ],
+    "artifacts": {
+      "actual_graph": "actual-graph.json",
+      "declared_graph": "declared-graph.json",
+      "processes": "processes.json",
+      "make_database": "make-db.txt",
+      "trace_directory": "trace"
+    },
+    "elapsed_ms": 127
+  },
+  "artifacts": [
+    {
+      "uri": "artifact://job-f06ff8488ef04ed291686f1b66cfd9ec/baseline-full/actual-graph.json",
+      "sha256": "98258a7f70b440d31eaaf95b9170fc04dc26e6e46d40e8caa20a4164a3f5bc62",
+      "bytes": 1454
+    },
+    {
+      "uri": "artifact://job-f06ff8488ef04ed291686f1b66cfd9ec/baseline-full/findings.json",
+      "sha256": "f07037aedd6841315420c11289dc160f89cd01e248af1cb1815b990d5ca80081",
+      "bytes": 3134
+    },
+    {
+      "uri": "artifact://job-f06ff8488ef04ed291686f1b66cfd9ec/baseline-cache.json",
+      "sha256": "f131ef0cb0e8f366a5f320b59f8f6ba76a830d53af25288af67d5042d3664239",
+      "bytes": 1600
+    }
+  ]
+}

@@ -24,6 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           E14_ROOT="$PWD" E14_IMAGE=course-e11e12:999999999 docker compose -f labs/e13e14/compose.yaml config --quiet
+          COURSE_IMAGE=course-e11e12:999999999 GRAFANA_ADMIN_PASSWORD=example-config-only docker compose -f labs/microservices/compose.yaml config --quiet
           python3 labs/e11e12/environment/scripts/secret_scan.py . --history
 
   four-services:

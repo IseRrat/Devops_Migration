@@ -1,0 +1,12 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-f06ff8488ef04ed291686f1b66cfd9ec",
+  "status": "SUCCEEDED",
+  "idempotency_key": "252489d67e114e9093bd954047271b9c",
+  "request_hash": "3d026ea27c587a4552b3e57947ec2ae95f5fda88f087e784f9a09c56a3428e94",
+  "trace_id": "trace-3b17e497bcee4fa0bacaaf59679d3065",
+  "attempts": 1,
+  "started_at": "2026-11-24T11:04:22.222155+00:00",
+  "duration_ms": 3015,
+  "finished_at": "2026-11-24T11:04:25.237408+00:00"
+}
