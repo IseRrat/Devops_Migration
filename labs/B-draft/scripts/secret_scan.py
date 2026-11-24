@@ -21,6 +21,8 @@ PATTERNS = [
     ("密钥赋值", re.compile(r"(?i)\b[\w.-]*(?:api[_-]?key|secret|token|passw(?:or)?d)\b\s*[:=]\s*[\"']?([^\s\"'#,;]{12,})")),
 ]
 PLACEHOLDER = re.compile(r"(?i)replace|your[_-]|example|changeme|xxxx|<[^>]*>|\$\{|\$\(|\*\*\*")
+# A runtime-generated value is not a literal credential, including in Git diffs.
+RUNTIME_VALUE = re.compile(r"^\{secrets\.token_urlsafe\([1-9][0-9]*\)\}(?:\\n)?$")
 SKIP_DIRS = {".git", "work", "__pycache__", ".venv", "node_modules"}
 
 
@@ -34,7 +36,7 @@ def scan_text(text, where):
         for name, pat in PATTERNS:
             for m in pat.finditer(line):
                 value = m.group(m.lastindex or 0)
-                if name == "密钥赋值" and PLACEHOLDER.search(value):
+                if name == "密钥赋值" and (PLACEHOLDER.search(value) or RUNTIME_VALUE.fullmatch(value)):
                     continue
                 hits.append(f"{where}:{n}  {name}  {mask(value)}")
     return hits

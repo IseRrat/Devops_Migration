@@ -1,0 +1,19 @@
+{
+  "source": "User supplied B组联调_示例C项目.zip; locally created experimental history with user approval",
+  "archive_sha256": "c8d987d91f84d47fe24bf3b74609cf7be6f275e11cda42ebceaea1d6e9d5bb04",
+  "original_files_sha256": {
+    "README.md": "c83dcefb7951bac7f527d5f72e66ca720fd07080e7f09b907d52e180b66a70dd",
+    "Makefile": "9206301c23ce4cb93c3fc1434037e475cf69f53e132dc541f6028d05e30258b2",
+    "unused.h": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+    "helper.c": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+    "extra.h": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+    "config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+    "expected-output.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "main.c": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312"
+  },
+  "base_commit": "672965240c57657c060d89afb7c51d454304f5c6",
+  "target_commit": "791f5b25f6cdb264d6edde4237cd30f41e569237",
+  "change": "helper.c includes extra.h and returns EXTRA=0; add Dockerfile.broken",
+  "candidate_source": "course recorded dependency-install candidate, same-digest registry mirror and signed Debian mirror as approved",
+  "scope": "provided example project, not pre-existing upstream open-source history"
+}

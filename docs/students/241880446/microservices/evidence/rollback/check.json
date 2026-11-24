@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "reason": "Existing E10 fail_test route expects 99 instead of 1",
+  "source_unchanged": true,
+  "validation": {
+    "accepted": false,
+    "checks": {
+      "patch_applies": true,
+      "build": true,
+      "test": false,
+      "header_change": true,
+      "no_missing": true
+    },
+    "error": null,
+    "source_unchanged": true,
+    "rollback": true
+  }
+}

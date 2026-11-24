@@ -1,0 +1,42 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 608B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for m.daocloud.io/docker.io/library/python:3.13-slim@sha256:70729b46c69b4f1e97c4822c1af3df53a1476cf5ddc6c087c0c10bc3a5678c2f
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM m.daocloud.io/docker.io/library/python:3.13-slim@sha256:70729b46c69b4f1e97c4822c1af3df53a1476cf5ddc6c087c0c10bc3a5678c2f
+#4 resolve m.daocloud.io/docker.io/library/python:3.13-slim@sha256:70729b46c69b4f1e97c4822c1af3df53a1476cf5ddc6c087c0c10bc3a5678c2f 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 163B done
+#5 DONE 0.0s
+
+#6 [4/5] RUN sed -i -e 's|http://deb.debian.org/debian-security|https://mirrors.tuna.tsinghua.edu.cn/debian-security|g' -e 's|http://deb.debian.org/debian|https://mirrors.tuna.tsinghua.edu.cn/debian|g' /etc/apt/sources.list.d/debian.sources && apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/5] COPY main.c helper.c config.h extra.h unused.h Makefile ./
+#7 CACHED
+
+#8 [2/5] WORKDIR /work
+#8 CACHED
+
+#9 [5/5] RUN make app
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:4759ecbba54d42d6f6b2571582329ab14ea988cd9d34c6de55502733a7480851 done
+#10 exporting config sha256:4b744ed2ccb7b79d3ef3bd66535319962271195b28bd9cf92b0b03a8aeb39699 done
+#10 exporting attestation manifest sha256:1e6808bd1f6971932f9cc071882bea079ed885cde0d8328b65cc00bb7b44fba8 0.0s done
+#10 exporting manifest list sha256:834a4b05d56d9d6eaabaf3cfa538ab979f05cbfe68dd8f19c8a7cb8741ff5c48 done
+#10 naming to docker.io/library/e6-draft-replay:279f4cd58de147da9cdcdfb35f4ab649-2 done
+#10 unpacking to docker.io/library/e6-draft-replay:279f4cd58de147da9cdcdfb35f4ab649-2 done
+#10 DONE 0.0s

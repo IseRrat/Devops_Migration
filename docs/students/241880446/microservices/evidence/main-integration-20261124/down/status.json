@@ -1,0 +1,16 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-d3674d92cef842b5a81811d071c9eb28",
+  "status": "FAILED",
+  "idempotency_key": "815c1ced41ac4c9bbcec29703c61538b",
+  "request_hash": "3d026ea27c587a4552b3e57947ec2ae95f5fda88f087e784f9a09c56a3428e94",
+  "trace_id": "trace-e5dd8e5906f14c9d9a4b815e4c06466d",
+  "attempts": 3,
+  "started_at": "2026-11-24T10:58:53.274251+00:00",
+  "error": {
+    "code": "DOWNSTREAM_UNAVAILABLE",
+    "message": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  "duration_ms": 1004,
+  "finished_at": "2026-11-24T10:58:54.277799+00:00"
+}

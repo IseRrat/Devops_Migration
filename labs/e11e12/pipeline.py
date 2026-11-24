@@ -68,9 +68,9 @@ def full(project, folder, request=None):
 def normalized(findings, selected=('main.o','helper.o')):
     return sorted((f['type'],f['target'],f['dependency']) for f in findings if f['target'] in selected)
 
-def execute(request, out, job_id=None):
+def execute(request, out, job_id=None, trace_id=None, observer=None):
     job_id = job_id or 'job-'+uuid.uuid4().hex
-    trace_id = 'trace-'+uuid.uuid4().hex
+    trace_id = trace_id or 'trace-'+uuid.uuid4().hex
     if out.exists() and any(out.iterdir()):
         raise Failure('OUTPUT_EXISTS', 'Use a fresh output directory')
     out.mkdir(parents=True, exist_ok=True)
@@ -82,6 +82,8 @@ def execute(request, out, job_id=None):
                     'artifacts':[artifact(p,out,job_id) for p in files]}
         save(out/(name+'.json'),envelope)
         result['stages'].append({'name':name,'artifact':artifact(out/(name+'.json'),out,job_id)})
+        if observer:
+            observer(name,commit)
         return envelope
     try:
         mode=request['mode']

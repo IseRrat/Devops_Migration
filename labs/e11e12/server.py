@@ -50,8 +50,8 @@ class Store:
         with self.lock:
             state.update({k:r[k] for k in ('status','trace_id','error') if k in r});save(self.root/jid/'state.json',state)
 
-def serve(host='127.0.0.1',port=8080):
-    store=Store(ROOT/'work/api-jobs')
+def serve(host='127.0.0.1',port=8080,store=None,metrics=None):
+    store=store if store is not None else Store(ROOT/'work/api-jobs')
     class Handler(BaseHTTPRequestHandler):
         def reply(self,code,obj):
             data=json.dumps(obj,ensure_ascii=False).encode();self.send_response(code);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(data)
@@ -63,6 +63,8 @@ def serve(host='127.0.0.1',port=8080):
                 body=json.loads(self.rfile.read(size));state=store.submit(body['input'],body['idempotency_key']);self.reply(202,state)
             except (ValueError,KeyError,TypeError) as ex:self.reply(409 if str(ex)=='IDEMPOTENCY_CONFLICT' else 400,{'error':str(ex)})
         def do_GET(self):
+            if self.path=='/metrics' and metrics is not None:
+                data=metrics().encode();self.send_response(200);self.send_header('Content-Type','text/plain; version=0.0.4; charset=utf-8');self.end_headers();self.wfile.write(data);return
             if self.path=='/health':return self.reply(200,{'status':'ok','schema_version':'e11e12-1'})
             parts=self.path.split('?')[0].strip('/').split('/')
             if len(parts)<3 or parts[:2]!=['v1','jobs'] or parts[2] not in store.jobs:return self.reply(404,{'error':'NOT_FOUND'})

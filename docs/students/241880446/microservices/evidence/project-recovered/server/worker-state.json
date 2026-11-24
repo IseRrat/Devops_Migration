@@ -1,0 +1,7 @@
+{
+  "job_id": "job-1da03bea2f6441d183a8670b195cc608",
+  "trace_id": "trace-020fcf739d764d7f8fdaceeff713c6d9",
+  "request_hash": "3d026ea27c587a4552b3e57947ec2ae95f5fda88f087e784f9a09c56a3428e94",
+  "status": "SUCCEEDED",
+  "duration_ms": 2496
+}

@@ -1,0 +1,5 @@
+CONTAINER                                REPOSITORY                                TAG                                                                PLATFORM            IMAGE ID            SIZE                CREATED
+microservices-b-241880446-api-1          sha256                                    27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e   linux/amd64         27c585093d0f        207MB               9 days ago
+microservices-b-241880446-grafana-1      m.daocloud.io/docker.io/grafana/grafana   <none>                                                             linux/amd64         488984b716c0        503MB               About an hour ago
+microservices-b-241880446-prometheus-1   m.daocloud.io/docker.io/prom/prometheus   <none>                                                             linux/amd64         38c3b05c3bc7        124MB               2 hours ago
+microservices-b-241880446-worker-1       sha256                                    27c585093d0f3a889cb52aed139149fe746e754ac0a3c3c45dcd2f1da5d3b28e   linux/amd64         27c585093d0f        207MB               9 days ago

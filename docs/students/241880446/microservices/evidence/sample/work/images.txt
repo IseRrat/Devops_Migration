@@ -1,0 +1,5 @@
+CONTAINER                       REPOSITORY                                TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+microservice-lab-api-1          m.daocloud.io/docker.io/python            <none>              linux/amd64         e48f59cdba69        43.1MB              About a minute ago
+microservice-lab-grafana-1      m.daocloud.io/docker.io/grafana/grafana   <none>              linux/amd64         488984b716c0        503MB               About a minute ago
+microservice-lab-prometheus-1   m.daocloud.io/docker.io/prom/prometheus   <none>              linux/amd64         38c3b05c3bc7        124MB               7 minutes ago
+microservice-lab-worker-1       m.daocloud.io/docker.io/python            <none>              linux/amd64         e48f59cdba69        43.1MB              About a minute ago

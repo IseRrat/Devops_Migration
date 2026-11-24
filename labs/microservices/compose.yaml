@@ -1,0 +1,56 @@
+name: microservices-b-241880446
+x-course: &course
+  image: ${COURSE_IMAGE:?Set the verified existing course image ID}
+  working_dir: /course
+  init: true
+  # Explicitly approved by the student; matches the existing E12 container.
+  user: "0:0"
+  volumes:
+    - ../..:/course
+  environment:
+    COURSE_IMAGE: ${COURSE_IMAGE}
+  healthcheck:
+    test: [CMD, python3, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/health', timeout=2).close()"]
+    interval: 3s
+    timeout: 3s
+    retries: 10
+services:
+  api:
+    <<: *course
+    command: [python3, -u, labs/microservices/service.py, api]
+    environment:
+      COURSE_IMAGE: ${COURSE_IMAGE}
+      WORKER_URL: http://worker:8080
+    depends_on:
+      worker:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LAB_PROJECT_API_PORT:-18085}:8080"
+  worker:
+    <<: *course
+    command: [python3, -u, labs/microservices/service.py, worker]
+    cap_add: [SYS_PTRACE]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ../..:/course
+      - /var/run/docker.sock:/var/run/docker.sock
+  prometheus:
+    image: m.daocloud.io/docker.io/prom/prometheus:v3.5.1@sha256:38c3b05c3bc744ff1b0b7b4eb82196026442845e62a1e2073795565da506d7a2
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.path=/prometheus, --storage.tsdb.retention.time=2d]
+    ports: ["127.0.0.1:19090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+  grafana:
+    image: m.daocloud.io/docker.io/grafana/grafana:13.3.0@sha256:488984b716c0862639f91a698adbe2862677a5a07bad42da5f03f3030883b205
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Keep the password in the server environment}
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+    ports: ["127.0.0.1:13000:3000"]
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+volumes:
+  prometheus-data:
+  grafana-data:
