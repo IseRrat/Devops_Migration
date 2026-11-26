@@ -33,7 +33,10 @@ def main():
     project = root / 'project'
     control = root / 'control'
     result = root / 'result'
-    result.mkdir(parents=True, exist_ok=True)
+    if args.operation == 'validate' and result.exists():
+        result.rmdir()  # validate() intentionally requires a fresh evidence directory.
+    else:
+        result.mkdir(parents=True, exist_ok=True)
     request = json.loads((control / 'request.json').read_text(encoding='utf-8'))
     tools = {
         'python': version(['python3', '--version']),
