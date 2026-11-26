@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 import pipeline
 import server
+from runtime_image import RuntimeFailure, candidate_image_id, run_stage
 
 class Contracts(unittest.TestCase):
     def report(self):return {'schema_version':'e11e12-1','kind':'incremental-check','commit':'a'*40,'status':'SUCCEEDED'}
@@ -32,6 +33,16 @@ class Contracts(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'r.json';p.write_text('{}')
             with self.assertRaises(pipeline.Failure):pipeline.load_artifact(p,'0'*64)
+    def test_draft_runtime_requires_immutable_image_id(self):
+        image = 'sha256:' + '1' * 64
+        self.assertEqual(candidate_image_id({'attempts': [{'image_id': image}]}), image)
+        with self.assertRaisesRegex(RuntimeFailure, 'DRAFT_IMAGE_MISSING'):
+            candidate_image_id({'attempts': []})
+    def test_runtime_rejects_mutable_tag_before_docker(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d); project = root / 'project'; project.mkdir()
+            with self.assertRaisesRegex(RuntimeFailure, 'INVALID_RUNTIME_IMAGE'):
+                run_stage('candidate:latest', 'scan', project, root / 'out', {})
     def test_same_key_same_request_same_job(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);store=server.Store(root/'jobs')

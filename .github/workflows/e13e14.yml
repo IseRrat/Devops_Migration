@@ -17,7 +17,7 @@ jobs:
       - name: Python and interface contracts
         run: |
           set -euo pipefail
-          python3 -m py_compile labs/e11e12/pipeline.py labs/e13e14/*.py
+          python3 -m py_compile labs/e11e12/pipeline.py labs/e11e12/runtime_image.py labs/e11e12/runtime_stage.py labs/e13e14/*.py
           python3 -m unittest discover -s labs/e11e12 -p 'test_contract.py' -v
           python3 -m unittest discover -s labs/e13e14/tests -p 'test_*.py' -v
       - name: Compose and source scan
@@ -29,7 +29,7 @@ jobs:
 
   four-services:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -54,6 +54,16 @@ jobs:
           export E14_DOCKER_GID="$(stat -c %g /var/run/docker.sock)"
           docker compose -f labs/e13e14/compose.yaml -p e14-ci up -d --wait
           python3 labs/e13e14/orchestrate.py --request data/integration-sample/e12.json --out work/ci-e14
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path('work/ci-e14/result.json').read_text())
+          image = result.get('runtime_image_id')
+          assert image and image.startswith('sha256:'), result
+          records = list(Path('work/ci-e14').glob('**/runtime-execution.json'))
+          assert len(records) >= 7, records
+          assert all(json.loads(path.read_text())['runtime_image_id'] == image for path in records)
+          PY
           python3 labs/e13e14/scan_runtime_logs.py work/ci-e14
           docker compose -f labs/e13e14/compose.yaml -p e14-ci logs --no-color > work/ci-e14-services.log
           python3 labs/e13e14/scan_runtime_logs.py work/ci-e14-services.log

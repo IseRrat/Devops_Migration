@@ -28,6 +28,7 @@ services:
     environment:
       <<: *runtime-environment
       E14_ROLE: buildchecker
+      DRAFT_RUNTIME_URL: http://draft:8080
       PYTHONDONTWRITEBYTECODE: "1"
     command: ["python3", "labs/e13e14/service.py"]
     ports: ["127.0.0.1:18081:8080"]
@@ -38,6 +39,7 @@ services:
     environment:
       <<: *runtime-environment
       E14_ROLE: echecker
+      DRAFT_RUNTIME_URL: http://draft:8080
       PYTHONDONTWRITEBYTECODE: "1"
     command: ["python3", "labs/e13e14/service.py"]
     ports: ["127.0.0.1:18082:8080"]
@@ -60,6 +62,7 @@ services:
     environment:
       <<: *runtime-environment
       E14_ROLE: mdfixer
+      DRAFT_RUNTIME_URL: http://draft:8080
       PYTHONDONTWRITEBYTECODE: "1"
     command: ["python3", "labs/e13e14/service.py"]
     ports: ["127.0.0.1:18084:8080"]

@@ -1,0 +1,11 @@
+{
+  "purpose": "GitHub-hosted E7 quality gate fixture",
+  "source": "The original B04 tiny greeting fixture and repair semantics",
+  "reason": "The historical server candidate uses mainland mirrors that exceeded the GitHub runner build budget. This CI-specific replay uses the same official digest already pulled by the workflow and the runner-accessible Debian source.",
+  "semantic_constraints": [
+    "baseline fails because make is absent",
+    "candidate adds only the C build toolchain",
+    "project build and runtime command are unchanged",
+    "base image is pinned by digest"
+  ]
+}

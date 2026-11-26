@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'labs/e8e10'), str(ROOT / 'labs/e11e12/vendor'), '/app']
 from lab import patch
 from project import scan, validate, check_project, targets, full as project_full
+from runtime_image import candidate_image_id, run_stage
 
 class Failure(ValueError):
     def __init__(self, code, message):
@@ -59,8 +60,9 @@ def snapshot(repo, revision, dest, logs, request=None):
     check_project(dest, request or {})
     return sha
 
-def full(project, folder, request=None):
-    report = project_full(project, folder, request or {})
+def full(project, folder, request=None, runtime_image=None):
+    report = (run_stage(runtime_image, 'full', project, folder, request or {})
+              if runtime_image else project_full(project, folder, request or {}))
     if report.get('status') != 'SUCCEEDED':
         raise Failure('FULL_CHECK_FAILED', str(report.get('error', report.get('error_code'))))
     return report
@@ -75,11 +77,14 @@ def execute(request, out, job_id=None, trace_id=None, observer=None):
         raise Failure('OUTPUT_EXISTS', 'Use a fresh output directory')
     out.mkdir(parents=True, exist_ok=True)
     result = {'schema_version':'e11e12-1','job_id':job_id,'trace_id':trace_id,'status':'RUNNING','stages':[]}
+    runtime_image = None
     save(out/'request.json',request)
     def stage(name, commit, payload, files=()):
         envelope = {'schema_version':'e11e12-1','job_id':job_id,'trace_id':trace_id,'kind':name,
                     'commit':commit,'status':'SUCCEEDED','data':payload,
                     'artifacts':[artifact(p,out,job_id) for p in files]}
+        if runtime_image:
+            envelope['runtime_image_id'] = runtime_image
         save(out/(name+'.json'),envelope)
         result['stages'].append({'name':name,'artifact':artifact(out/(name+'.json'),out,job_id)})
         if observer:
@@ -111,10 +116,13 @@ def execute(request, out, job_id=None, trace_id=None, observer=None):
             draft=auto_build(target,candidate,out/'draft-build',request.get('expected_output','1'),timeout=request.get('build_timeout',600))
             if draft['status']!='SUCCEEDED':
                 raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
+            runtime_image = candidate_image_id(draft)
+            result['runtime_image_id'] = runtime_image
             stage('draft',target_sha,draft,[out/'draft-build/result.json'])
         if mode in ('e11-a','e12'):
-            base_full=full(base,out/'baseline-full',request)
-            old=scan(base,request=request)
+            base_full=full(base,out/'baseline-full',request,runtime_image)
+            old=(run_stage(runtime_image,'scan',base,out/'runtime-baseline-scan',request)
+                 if runtime_image else scan(base,request=request))
             edges=json.loads((out/'baseline-full/actual-graph.json').read_text())
             projected={t:sorted({e['dependency'] for e in edges if e['target']==t}) for t in targets(request)}
             if projected != old['actual']:
@@ -123,9 +131,10 @@ def execute(request, out, job_id=None, trace_id=None, observer=None):
             save(out/'baseline-cache.json',old)
             baseline=stage('full-check',base_sha,base_full,[out/'baseline-full/actual-graph.json',out/'baseline-full/findings.json',out/'baseline-cache.json'])
             check_envelope(baseline,base_sha,'full-check')
-            current=scan(target,old,request=request)
+            current=(run_stage(runtime_image,'scan',target,out/'runtime-incremental-scan',request,old=old)
+                     if runtime_image else scan(target,old,request=request))
             save(out/'incremental-report.json',current)
-            reference=full(target,out/'target-full',request)
+            reference=full(target,out/'target-full',request,runtime_image)
             if normalized(reference['findings'],targets(request)) != normalized(current['findings'],targets(request)):
                 raise Failure('FINDINGS_MISMATCH','Incremental/full object-target findings differ')
             md_envelope=stage('incremental-check',target_sha,current,[out/'incremental-report.json',out/'target-full/findings.json'])
@@ -139,16 +148,20 @@ def execute(request, out, job_id=None, trace_id=None, observer=None):
             check_envelope(md_envelope,target_sha)
             current=md_envelope['data']
             before=(target/'Makefile').read_bytes()
-            diff,edits=patch(target,current)
+            if runtime_image:
+                diff,edits=run_stage(runtime_image,'patch',target,out/'runtime-repair',request,report=current)
+            else:
+                diff,edits=patch(target,current)
             if not diff:
                 raise Failure('NO_MISSING_DEPENDENCY','No MD to repair')
             patchfile=out/'candidate.patch';patchfile.write_text(diff,encoding='utf-8')
             save(out/'repair-plan.json',edits)
             stage('repair',target_sha,{'edits':edits,'input_report':artifact(out/(md_envelope['kind']+'.json'),out,job_id)},[patchfile,out/'repair-plan.json'])
-            verdict=validate(target,patchfile,out/'validation',request=request)
+            verdict=(run_stage(runtime_image,'validate',target,out/'validation',request,patchfile=patchfile)
+                     if runtime_image else validate(target,patchfile,out/'validation',request=request))
             if not verdict['accepted']:
                 raise Failure('REPAIR_REJECTED',str(verdict))
-            final=full(target,out/'final-full',request)
+            final=full(target,out/'final-full',request,runtime_image)
             if any(f['type']=='MISSING' for f in final['findings']):
                 (target/'Makefile').write_bytes(before)
                 raise Failure('RECHECK_FAILED','MD remains; working-copy declaration restored')
