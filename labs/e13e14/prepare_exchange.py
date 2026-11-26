@@ -23,8 +23,8 @@ def main():
     (project / 'b04-settings.h').write_text('#define B04_BONUS 0\n')
     (project / 'helper.c').write_text('#include "b04-settings.h"\nint helper(void){return B04_BONUS;}\n')
     target = commit(project, 'B04 E13: helper reads group settings without declared prerequisite')
-    pin = 'python:3.13-slim@sha256:70729b46c69b4f1e97c4822c1af3df53a1476cf5ddc6c087c0c10bc3a5678c2f'
-    install = "RUN sed -i 's|deb.debian.org|mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources\nRUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*\n"
+    pin = 'python:3.13-slim@sha256:f82c96458eedc847b233e582eb31336f4954b39cae020b6dcf5b3ed0e5cbcd74'
+    install = "RUN apt-get update && apt-get install -y --no-install-recommends build-essential git strace && rm -rf /var/lib/apt/lists/*\n"
     candidate = broken.replace('python:3.13-slim', pin).replace('RUN make app', install + 'RUN make app')
     (root / 'candidate.Dockerfile').write_text(candidate)
     report = scan(project)
@@ -33,7 +33,8 @@ def main():
     save(root / 'expected-findings.json', report)
     request = {'mode': 'e11-a', 'repo': '/course/data/b04-owned/repo',
                'base': base, 'target': target, 'candidate': '/course/data/b04-owned/candidate.Dockerfile',
-               'expected_output': '1', 'build_timeout': 600}
+               'expected_output': '1', 'build_timeout': 600,
+               'runtime_contract': 'draft-image-v1'}
     save(root / 'request-e11-a.json', request)
     save(root / 'request-e12.json', dict(request, mode='e12'))
     save(root / 'provenance.json', {

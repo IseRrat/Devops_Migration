@@ -118,23 +118,25 @@ def execute(request, out):
                                         build_timeout=request.get('build_timeout', 600)),
                        out / 'draft-response.json')
         stage('draft', target_sha, drafted)
+        runtime_image = drafted['runtime_image_id']
+        result['runtime_image_id'] = runtime_image
 
-        base_full = call('buildchecker', payload(base, out / 'baseline-full'), out / 'baseline-response.json')
-        target_full = call('buildchecker', payload(target, out / 'target-full'), out / 'target-response.json')
+        base_full = call('buildchecker', payload(base, out / 'baseline-full', runtime_image_id=runtime_image), out / 'baseline-response.json')
+        target_full = call('buildchecker', payload(target, out / 'target-full', runtime_image_id=runtime_image), out / 'target-response.json')
         stage('full-check', base_sha, {'base': base_full, 'target': target_full})
 
         increment = call('echecker', payload(target, out / 'incremental', base=container_path(base),
                                             baseline_graph=container_path(out / 'baseline-full/actual-graph.json'),
                                             target_findings=container_path(out / 'target-full/findings.json'),
-                                            target_commit=target_sha), out / 'incremental-response.json')
+                                            target_commit=target_sha, runtime_image_id=runtime_image), out / 'incremental-response.json')
         stage('incremental-check', target_sha, increment)
 
         repair = call('mdfixer', payload(target, out / 'repair-work',
                                         report=increment['report'], report_sha256=increment['sha256'],
-                                        target_commit=target_sha), out / 'repair-response.json')
+                                        target_commit=target_sha, runtime_image_id=runtime_image), out / 'repair-response.json')
         stage('repair', target_sha, repair)
 
-        final = call('buildchecker', payload(target, out / 'final-full'), out / 'recheck-response.json')
+        final = call('buildchecker', payload(target, out / 'final-full', runtime_image_id=runtime_image), out / 'recheck-response.json')
         missing = [x for x in final['result']['findings'] if x['type'] == 'MISSING']
         if missing:
             raise ValueError(f'Recheck has {len(missing)} missing dependencies')

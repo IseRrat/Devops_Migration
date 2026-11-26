@@ -6,7 +6,7 @@ jobs:
   integration:
     name: e11e12-integration
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Configure CI identity and environment
@@ -21,6 +21,17 @@ jobs:
           for mode in e11-a e11-b e12; do
             python3 run_e11e12.py run --request "data/integration-sample/$mode.json" --out "work/ci-$mode"
           done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for mode in ('e11-b', 'e12'):
+              result = json.loads(Path(f'work/ci-{mode}/result.json').read_text())
+              image = result.get('runtime_image_id')
+              assert image and image.startswith('sha256:'), result
+              records = list(Path(f'work/ci-{mode}').glob('**/runtime-execution.json'))
+              assert records, mode
+              assert all(json.loads(path.read_text())['runtime_image_id'] == image for path in records)
+          PY
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

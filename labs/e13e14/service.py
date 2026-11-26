@@ -8,12 +8,13 @@ import threading
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 sys.path[:0] = ['/course/labs/e8e10', '/course/labs/e11e12', '/course/labs/e11e12/vendor', '/app']
-from lab import patch
-from project import scan, validate, targets, full
+from project import targets
 from draft.autobuild import auto_build
-from buildchecker.fullcheck import full_check
+from runtime_image import candidate_image_id, run_stage
 
 ROOT = Path('/course').resolve()
 ROLE = os.environ['E14_ROLE']
@@ -37,6 +38,44 @@ def save(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
+def runtime_call(operation, project, out, request, image, **extra):
+    body = {'operation': operation, 'project': str(project), 'out': str(out),
+            'request': request, 'runtime_image_id': image, **extra}
+    req = Request(os.environ.get('DRAFT_RUNTIME_URL', 'http://draft:8080') + '/v1/runtime',
+                  data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
+    try:
+        with urlopen(req, timeout=720) as response:
+            result = json.load(response)
+    except HTTPError as exc:
+        raise ValueError('DRAFT_RUNTIME_BROKER: ' + exc.read().decode(errors='replace')) from exc
+    if result.get('status') != 'SUCCEEDED':
+        raise ValueError('DRAFT_RUNTIME_BROKER_FAILED: ' + str(result))
+    return result['result']
+
+
+def run_runtime(data):
+    if ROLE != 'draft':
+        raise ValueError('Runtime broker is available only on DRAFT')
+    operation = data['operation']
+    project = local(data['project'])
+    out = local(data['out'])
+    request = data.get('request', {})
+    image = data['runtime_image_id']
+    kwargs = {}
+    if data.get('old') is not None:
+        kwargs['old'] = data['old']
+    if data.get('report') is not None:
+        kwargs['report'] = data['report']
+    if data.get('patchfile') is not None:
+        kwargs['patchfile'] = local(data['patchfile'])
+    value = run_stage(image, operation, project, out, request, **kwargs)
+    if operation == 'patch':
+        diff, edits = value
+        value = {'diff': diff, 'edits': edits}
+    return {'status': 'SUCCEEDED', 'result': value,
+            'runtime_image_id': image, 'operation': operation}
+
+
 def run(data):
     project = local(data['project'])
     out = local(data['out'])
@@ -49,30 +88,33 @@ def run(data):
                             timeout=float(data.get('build_timeout', 600)))
         if result['status'] != 'SUCCEEDED':
             raise ValueError('DRAFT_' + result['status'] + ': ' + str(result.get('error')))
-        return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'result.json')}
+        return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'result.json'),
+                'runtime_image_id': candidate_image_id(result)}
     if ROLE == 'buildchecker':
-        result = full(project, out, request)
+        image = data['runtime_image_id']
+        result = runtime_call('full', project, out, request, image)
         if result['status'] != 'SUCCEEDED':
             raise ValueError('BUILDCHECKER_' + result['status'] + ': ' + str(result.get('error')))
         return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'findings.json')}
     if ROLE == 'echecker':
+        image = data['runtime_image_id']
         base = local(data['base'])
         baseline_graph = local(data['baseline_graph'])
         target_findings = local(data['target_findings'])
-        old = scan(base, request=request)
+        old = runtime_call('scan', base, out / 'base-runtime', request, image)
         graph = json.loads(baseline_graph.read_text())
         projected = {t: sorted({e['dependency'] for e in graph if e['target'] == t})
                      for t in targets(request)}
         if old['actual'] != projected:
             raise ValueError('Baseline BuildChecker/GCC graph mismatch')
         old['actual'] = projected
-        current = scan(project, old, request=request)
+        current = runtime_call('scan', project, out / 'target-runtime', request, image, old=old)
         reference = json.loads(target_findings.read_text())
         normalize = lambda fs: sorted((x['type'], x['target'], x['dependency']) for x in fs
                                       if x['target'] in targets(request))
         if reference['status'] != 'SUCCEEDED' or normalize(current['findings']) != normalize(reference['findings']):
             raise ValueError('Incremental/full findings mismatch')
-        out.mkdir(parents=True)
+        out.mkdir(parents=True, exist_ok=True)
         save(out / 'baseline-cache.json', old)
         envelope = {'schema_version': 'e11e12-1', 'kind': 'incremental-check',
                     'status': 'SUCCEEDED', 'commit': data['target_commit'],
@@ -83,6 +125,7 @@ def run(data):
         return {'status': 'SUCCEEDED', 'report': str(out / 'incremental-check.json'),
                 'sha256': sha(out / 'incremental-check.json'), 'findings': current['findings']}
     if ROLE == 'mdfixer':
+        image = data['runtime_image_id']
         report = local(data['report'])
         if sha(report) != data['report_sha256']:
             raise ValueError('Report transfer hash mismatch')
@@ -92,14 +135,13 @@ def run(data):
                 'e11e12-1', 'incremental-check', 'SUCCEEDED', data['target_commit'],
                 data['job_id'], data['trace_id']):
             raise ValueError('Report identity mismatch')
-        out.mkdir(parents=True)
-        diff, edits = patch(project, envelope['data'])
+        generated = runtime_call('patch', project, out, request, image, report=envelope['data'])
+        diff, edits = generated['diff'], generated['edits']
         if not diff:
             raise ValueError('No missing dependency to repair')
         candidate = out / 'candidate.patch'
-        candidate.write_text(diff, encoding='utf-8')
-        save(out / 'repair-plan.json', edits)
-        verdict = validate(project, candidate, out / 'validation', request=request)
+        verdict = runtime_call('validate', project, out / 'validation', request, image,
+                               patchfile=str(candidate))
         if not verdict['accepted']:
             raise ValueError('Patch rejected: ' + str(verdict))
         return {'status': 'SUCCEEDED', 'patch': str(candidate),
@@ -123,18 +165,19 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(404, {'error': 'NOT_FOUND'})
 
     def do_POST(self):
-        if self.path != '/v1/run':
+        if self.path not in {'/v1/run', '/v1/runtime'}:
             self.reply(404, {'error': 'NOT_FOUND'})
             return
         start = time.monotonic()
         data = {}
         try:
             length = int(self.headers.get('Content-Length', '0'))
-            if length < 1 or length > 100000:
+            limit = 1000000 if self.path == '/v1/runtime' else 100000
+            if length < 1 or length > limit:
                 raise ValueError('Invalid request size')
             data = json.loads(self.rfile.read(length))
             with WORKER_LOCK:
-                result = run(data)
+                result = run_runtime(data) if self.path == '/v1/runtime' else run(data)
             print(json.dumps({'role': ROLE, 'job_id': data.get('job_id'),
                               'trace_id': data.get('trace_id'), 'status': 'SUCCEEDED',
                               'elapsed_ms': round((time.monotonic()-start)*1000)}), flush=True)
